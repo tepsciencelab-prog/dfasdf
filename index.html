@@ -800,10 +800,10 @@ function loadDrivePhotos(){
   if(!LAB_PHOTOS_FROM_DRIVE)return;
   const cb='tepPhotosCb_'+Date.now(),s=document.createElement('script');let done=false;photoLoadPending=true;
   const fin=()=>{done=true;photoLoadPending=false;s.remove();try{delete window[cb]}catch(e){window[cb]=undefined}};
-  const to=setTimeout(()=>{if(!done)setTimeout(fin,50)},10000);
+  const to=setTimeout(()=>{if(!done)setTimeout(fin,50)},30000);
   window[cb]=function(r){if(done)return;clearTimeout(to);fin();
     if(r&&r.success&&Array.isArray(r.photos)){
-      labPhotosDrive=r.photos.filter(p=>p&&p.id).map(p=>({name:String(p.name||p.id),url:'https://drive.google.com/thumbnail?id='+encodeURIComponent(p.id)+'&sz=w1280'}));
+      labPhotosDrive=r.photos.filter(p=>p&&p.id).map(p=>({name:String(p.name||p.id),url:p.data||('https://drive.google.com/thumbnail?id='+encodeURIComponent(p.id)+'&sz=w1280')}));
       if(lid('portalScreen').classList.contains('active'))renderSlideshow();
       if(!lid('photosTab').classList.contains('hidden'))renderPhotosAdmin();
     }};
