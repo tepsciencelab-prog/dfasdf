@@ -712,6 +712,7 @@ showScreen=function(id){
   const front=id==='gateScreen'||id==='teacherLoginScreen';
   document.body.classList.toggle('onGate',front);bgFx(true);
   renderTopMenu();
+  saveSession();
 };
 const _laRole=loginAdmin;loginAdmin=function(){_laRole();if(adminOK){userRole='admin';renderTopMenu()}};
 const _loRole=logoutAdmin;logoutAdmin=function(){_loRole();userRole=null;cart={};chemicalRequests={};renderCart();showScreen('gateScreen')};
@@ -1131,8 +1132,32 @@ saveBorrowerForm=async function(){
   }
 };
 
+/* ---------- keep the user where they are when the page is refreshed (this browser tab only) ---------- */
+function saveSession(){
+  try{const a=document.querySelector('.screen.active');
+    sessionStorage.setItem('tep_session',JSON.stringify({role:userRole==='admin'?null:userRole,screen:a?a.id:'gateScreen',cart:cart,chemicalRequests:chemicalRequests,receipt:currentReceipt}))}catch(e){}
+}
+const _rcSess=renderCart;renderCart=function(){const r=_rcSess.apply(this,arguments);saveSession();return r};
+function restoreSession(){
+  let s=null;try{s=JSON.parse(sessionStorage.getItem('tep_session')||'null')}catch(e){}
+  if(!s||!s.screen||!lid(s.screen)){showScreen('gateScreen');return}
+  userRole=(s.role==='student'||s.role==='teacher')?s.role:null;
+  cart=(s.cart&&typeof s.cart==='object')?s.cart:{};
+  chemicalRequests=(s.chemicalRequests&&typeof s.chemicalRequests==='object')?s.chemicalRequests:{};
+  currentReceipt=s.receipt||null;
+  try{renderCart()}catch(e){}
+  const id=s.screen;
+  try{
+    if(id==='adminScreen'){userRole=null;openAdmin();return}   // admin must sign in again after a refresh
+    if(id==='reviewScreen'){if(userRole&&Object.keys(cart).length){renderReview();showScreen(id)}else showScreen(userRole?'menuScreen':'gateScreen');return}
+    if(id==='receiptScreen'){if(userRole&&currentReceipt){renderReceipt();showScreen(id)}else showScreen(userRole?'portalScreen':'gateScreen');return}
+    if(id==='borrowScreen'){if(userRole&&currentReceipt){openBorrowerForm()}else showScreen(userRole?'portalScreen':'gateScreen');return}
+    showScreen(id);
+  }catch(e){showScreen(userRole?'portalScreen':'gateScreen')}
+}
+
 /* ---------- start ---------- */
-renderTopMenu();adminBadges();showScreen('gateScreen');
+renderTopMenu();adminBadges();restoreSession();
 setTimeout(loadDrivePhotos,1200);
 
 </script>
