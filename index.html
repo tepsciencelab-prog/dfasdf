@@ -305,6 +305,8 @@ body.onGate .topin>button,body.onGate .topMenuWrap{display:none}
 .cutRow input[type=range]{flex:1;max-width:240px}
 .bulkThumb{width:64px;height:64px;display:block}
 #inventoryRows img{object-fit:contain!important}
+
+@media(max-width:700px){#bgDeco::before{animation:none;-webkit-mask-image:none;mask-image:none}}
 </style>
 </head><body>
 <div class="school-masthead">
@@ -377,7 +379,7 @@ body.onGate .topin>button,body.onGate .topMenuWrap{display:none}
 </button>
 <div class="cartPanel hidden" id="cartPanel"><div class="row between"><h3>🛒 Your order</h3><button class="secondary small" type="button" onclick="toggleCartPanel(false)">✕</button></div><div id="cartItems" class="cartitems"><span class="muted">No items yet.</span></div><button id="orderButton" class="cartProceed" disabled onclick="openReview()">Proceed to review →</button></div>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+
 <script>
 // Google Drive connection for completed borrower forms and receipts.
 const GOOGLE_DRIVE_WEB_APP_URL='https://script.google.com/macros/s/AKfycbzIGFEOktL4xZYkTkpKh_DxteBGScOh4gNWyuduACoLm8TL0WyNYoW6DVbcRMbkwvOW/exec';
@@ -794,24 +796,57 @@ function slideShow(n){
 }
 function stopSlides(){if(slideTimer){clearInterval(slideTimer);slideTimer=null}}
 
-/* load photos saved in Google Drive (needs the Apps Script additions) */
-let photoLoadPending=false;
-window.addEventListener('error',function(e){if(photoLoadPending&&(e.message==='Script error.'||/script\.google/.test(e.filename||''))){e.stopImmediatePropagation();e.preventDefault()}},true);
-function loadDrivePhotos(){
-  if(!LAB_PHOTOS_FROM_DRIVE)return;
-  const cb='tepPhotosCb_'+Date.now(),s=document.createElement('script');let done=false;photoLoadPending=true;
-  const fin=()=>{done=true;photoLoadPending=false;s.remove();try{delete window[cb]}catch(e){window[cb]=undefined}};
-  const to=setTimeout(()=>{if(!done)setTimeout(fin,50)},30000);
-  window[cb]=function(r){if(done)return;clearTimeout(to);fin();
-    if(r&&r.success&&Array.isArray(r.photos)){
-      labPhotosDrive=r.photos.filter(p=>p&&p.id).map(p=>({name:String(p.name||p.id),url:p.data||('https://drive.google.com/thumbnail?id='+encodeURIComponent(p.id)+'&sz=w1280')}));
-      if(lid('portalScreen').classList.contains('active'))renderSlideshow();
-      if(!lid('photosTab').classList.contains('hidden'))renderPhotosAdmin();
-    }};
-  s.onerror=()=>{if(!done){clearTimeout(to);setTimeout(fin,50)}};
-  s.src=GOOGLE_DRIVE_WEB_APP_URL+'?action=getLabPhotos&callback='+cb+'&_='+Date.now();
-  document.head.appendChild(s);
+/* tiny JSONP helper (Apps Script calls) */
+let jsonpPending=0;
+window.addEventListener('error',function(e){if(jsonpPending>0&&(e.message==='Script error.'||/script\.google/.test(e.filename||''))){e.stopImmediatePropagation();e.preventDefault()}},true);
+function jsonp(params,ms){
+  return new Promise((resolve,reject)=>{
+    const cb='tepCb_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),s=document.createElement('script');let done=false;jsonpPending++;
+    const fin=()=>{done=true;setTimeout(()=>{jsonpPending=Math.max(0,jsonpPending-1)},300);s.remove();try{delete window[cb]}catch(e){window[cb]=undefined}};
+    const to=setTimeout(()=>{if(!done){fin();reject(new Error('timeout'))}},ms||20000);
+    window[cb]=r=>{if(done)return;clearTimeout(to);fin();resolve(r)};
+    s.onerror=()=>{if(!done){clearTimeout(to);fin();reject(new Error('network'))}};
+    s.src=GOOGLE_DRIVE_WEB_APP_URL+'?'+Object.entries(Object.assign({},params,{callback:cb,_:Date.now()})).map(([k,v])=>encodeURIComponent(k)+'='+encodeURIComponent(v)).join('&');
+    document.head.appendChild(s);
+  });
 }
+/* Drive photos are cached in this browser (IndexedDB) so the slideshow appears instantly on later visits */
+const photoDB={db:null,
+  open(){return this.db||(this.db=new Promise((res,rej)=>{try{const r=indexedDB.open('tep_cache',1);r.onupgradeneeded=()=>r.result.createObjectStore('photos',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))},
+  async all(){const db=await this.open();return new Promise((res,rej)=>{const q=db.transaction('photos').objectStore('photos').getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>rej(q.error)})},
+  async put(rec){const db=await this.open();return new Promise((res,rej)=>{const q=db.transaction('photos','readwrite').objectStore('photos').put(rec);q.onsuccess=()=>res();q.onerror=()=>rej(q.error)})},
+  async del(id){const db=await this.open();return new Promise((res,rej)=>{const q=db.transaction('photos','readwrite').objectStore('photos').delete(id);q.onsuccess=()=>res();q.onerror=()=>rej(q.error)})}};
+function refreshPhotoViews(){
+  if(lid('portalScreen').classList.contains('active'))renderSlideshow();
+  if(!lid('photosTab').classList.contains('hidden'))renderPhotosAdmin();
+}
+async function initDrivePhotos(){
+  try{const c=await photoDB.all();if(c.length){labPhotosDrive=c.sort((x,y)=>(x.created||0)-(y.created||0)).map(r=>({id:r.id,name:r.name,url:r.data,created:r.created||0}));refreshPhotoViews()}}catch(e){}
+  setTimeout(syncDrivePhotos,1500);
+}
+let photoSyncing=false;
+async function syncDrivePhotos(){
+  if(!LAB_PHOTOS_FROM_DRIVE||photoSyncing)return;photoSyncing=true;
+  try{
+    const r=await jsonp({action:'getLabPhotos'},30000);
+    if(!r||!r.success||!Array.isArray(r.photos))return;
+    const list=r.photos.filter(p=>p&&p.id),ids=new Set(list.map(p=>p.id));let changed=false;
+    for(const p of [...labPhotosDrive]){if(!ids.has(p.id)){labPhotosDrive=labPhotosDrive.filter(x=>x.id!==p.id);try{await photoDB.del(p.id)}catch(e){}changed=true}}
+    for(const p of list){
+      if(!p.data&&labPhotosDrive.some(x=>x.id===p.id))continue;
+      let data=p.data;
+      if(!data){try{const one=await jsonp({action:'getLabPhoto',id:p.id},30000);data=one&&one.success?one.data:''}catch(e){}}
+      if(!data)continue;
+      const rec={id:p.id,name:p.name||p.id,created:p.created||0,data};
+      try{await photoDB.put(rec)}catch(e){}
+      labPhotosDrive=labPhotosDrive.filter(x=>x.id!==p.id).concat({id:rec.id,name:rec.name,url:data,created:rec.created});changed=true;
+    }
+    labPhotosDrive.sort((x,y)=>(x.created||0)-(y.created||0));
+    if(changed)refreshPhotoViews();
+  }catch(e){}
+  photoSyncing=false;
+}
+function loadDrivePhotos(){syncDrivePhotos()}
 
 /* ---------- laboratory requests ---------- */
 let labRequests=safeRead('tep_lab_requests',[]);if(!Array.isArray(labRequests))labRequests=[];
@@ -954,9 +989,10 @@ function deleteLabPhoto(i){
 const bgCanvas=document.createElement('canvas');bgCanvas.id='bgFx';bgCanvas.setAttribute('aria-hidden','true');document.body.appendChild(bgCanvas);
 let bgParts=[],bgRaf=0,bgLast=0,bgW=0,bgH=0;
 function bgResize(){const d=Math.min(window.devicePixelRatio||1,2);bgW=innerWidth;bgH=innerHeight;bgCanvas.width=bgW*d;bgCanvas.height=bgH*d;bgCanvas.getContext('2d').setTransform(d,0,0,d,0,0);
-  const n=bgW<700?16:30;while(bgParts.length<n)bgParts.push(bgMake(true));bgParts.length=n}
+  const n=bgW<700?12:28;while(bgParts.length<n)bgParts.push(bgMake(true));bgParts.length=n}
 function bgMake(anywhere){return{x:Math.random()*bgW,y:anywhere?Math.random()*bgH:bgH+20+Math.random()*80,r:4+Math.random()*11,v:18+Math.random()*28,ph:Math.random()*6.28,sw:8+Math.random()*16,c:Math.random()<.5?'30,99,214':'15,157,138'}}
 function bgDraw(ts){
+  if(ts-bgLast<30){if(bgRaf)bgRaf=requestAnimationFrame(bgDraw);return}
   const ctx=bgCanvas.getContext('2d'),dt=Math.min((ts-bgLast)/1000||0,.05);bgLast=ts;
   ctx.clearRect(0,0,bgW,bgH);
   bgParts.forEach(p=>{p.y-=p.v*dt;p.ph+=dt*.6;p.x+=Math.sin(p.ph)*p.sw*dt;if(p.y<-30){Object.assign(p,bgMake(false))}});
@@ -1156,9 +1192,137 @@ function restoreSession(){
   }catch(e){showScreen(userRole?'portalScreen':'gateScreen')}
 }
 
+/* ---------- speed: chemical list cached and refreshed quietly in the background ---------- */
+let chemFetchedAt=0,chemFetching=false;
+function mapChemicals(arr){return arr.map((c,i)=>({id:String(c.id||c.chemicalId||('chem'+String(i+1).padStart(3,'0'))),name:String(c.name||c.chemicalName||''),category:String(c.category||''),quantity:(c.quantity===undefined||c.quantity===null?'':String(c.quantity))+(c.unit?' '+String(c.unit):''),location:String(c.location||c.cabinet||''),remarks:String(c.remarks||'')})).filter(c=>c.name)}
+async function refreshChemicals(){
+  if(chemFetching)return;chemFetching=true;
+  try{
+    const r=await jsonp({action:'getChemicals'},20000);
+    if(r&&r.success&&Array.isArray(r.chemicals)){
+      const list=mapChemicals(r.chemicals);
+      if(list.length){
+        const localAdmin=Array.isArray(safeRead('tep_chemical_inventory',null));
+        if(localAdmin&&!ackGet('tep_chem_ack'))pendingUpload.chem=true;      // this device has chemical edits the Sheet does not have yet
+        else if(Date.now()>chemDirtyUntil){CHEMICALS=list;ackSet('tep_chem_ack')}
+        try{localStorage.setItem('tep_chem_cache',JSON.stringify({t:Date.now(),list}))}catch(e){}
+        chemicalsLoadedFromSheets=true;chemFetchedAt=Date.now();
+        const st=lid('chemicalLoadStatus');if(st)st.textContent=list.length+' official chemical record(s) loaded from Google Sheets.';
+        if(lid('chemicalScreen').classList.contains('active'))renderChemicalInventory();
+      }
+    }
+  }catch(e){}
+  chemFetching=false;
+}
+(function(){const cc=safeRead('tep_chem_cache',null);
+  if(cc&&Array.isArray(cc.list)&&cc.list.length&&!Array.isArray(safeRead('tep_chemical_inventory',null))){CHEMICALS=cc.list;chemicalsLoadedFromSheets=true;chemFetchedAt=cc.t||0}})();
+const _ssFast=showScreen;
+showScreen=function(id){_ssFast(id);if(id==='chemicalScreen'&&Date.now()-chemFetchedAt>600000)refreshChemicals()};
+
+/* the PDF tool (about 500 KB) is no longer loaded before the page appears */
+let pdfLibPromise=null;
+function ensurePdfLib(){
+  if(window.PDFLib)return Promise.resolve();
+  return pdfLibPromise||(pdfLibPromise=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js';s.onload=res;s.onerror=()=>{pdfLibPromise=null;rej(new Error('Could not load the PDF tool. Check the internet connection.'))};document.head.appendChild(s)}));
+}
+const _ccpFast=createCompletedBorrowerPdf;
+createCompletedBorrowerPdf=async function(){await ensurePdfLib();return _ccpFast.apply(this,arguments)};
+window.addEventListener('load',()=>setTimeout(()=>ensurePdfLib().catch(()=>{}),4000));
+
+/* ---------- shared inventory + admin changes go to Google Sheets (phones and laptop show the same data) ---------- */
+const ackGet=k=>{try{return localStorage.getItem(k)==='1'}catch(e){return false}},ackSet=k=>{try{localStorage.setItem(k,'1')}catch(e){}};
+let invFetchedAt=0,invFetching=false,invSnap=new Map(),invDirtyUntil=0,chemDirtyUntil=0,invTimer=0,chemTimer=0;
+const pendingUpload={inv:false,chem:false};
+const invSig=x=>[x.name,x.category,x.icon,x.unit||''].join('|');
+const snapInv=()=>{invSnap=new Map(inventory.map(x=>[x.id,{stock:Number(x.stock)||0,sig:invSig(x)}]))};
+const invKey=l=>JSON.stringify(l.map(x=>[String(x.id),x.name,x.category,Number(x.stock)||0]));
+const invEdited=()=>invKey(inventory)!==invKey(DEFAULTS);
+snapInv();
+function applySheetInventory(list){
+  const local=new Map(inventory.map(x=>[String(x.id),x]));
+  const next=list.map(r=>{const o=local.get(String(r.id))||{};return Object.assign({},o,{id:String(r.id),name:String(r.itemName||r.name||''),category:String(r.category||''),stock:Number(r.quantity)||0,unit:String(r.unit||o.unit||''),icon:String(r.icon||o.icon||'🧪')})}).filter(x=>x.name);
+  const changed=invKey(next)!==invKey(inventory);
+  inventory=next;_swSync('tep_inventory',inventory);snapInv();return changed;
+}
+async function refreshInventory(){
+  if(invFetching)return;invFetching=true;
+  try{
+    const r=await jsonp({action:'getInventory'},20000);
+    if(r&&r.success&&Array.isArray(r.inventory)){
+      invFetchedAt=Date.now();
+      if(r.inventory.length&&Date.now()>invDirtyUntil){
+        if(!ackGet('tep_inv_ack')&&invEdited())pendingUpload.inv=true;     // this device has inventory edits the Sheet does not have yet
+        else{const changed=applySheetInventory(r.inventory);ackSet('tep_inv_ack');if(changed)redrawInventory()}
+      }
+    }
+  }catch(e){}
+  invFetching=false;adminSyncNote();
+}
+function redrawInventory(){
+  const a=document.querySelector('.screen.active'),id=a&&a.id;
+  try{if(id==='menuScreen')renderMenu();if(id==='adminScreen')renderInventoryAdmin()}catch(e){}
+}
+const _ssInv=showScreen;
+showScreen=function(id){_ssInv(id);if((id==='menuScreen'||id==='portalScreen')&&Date.now()-invFetchedAt>60000)refreshInventory()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-invFetchedAt>60000)refreshInventory()});
+
+/* send changes to the Sheet: admin edits as a full list, orders and returns as small +/- amounts */
+const _swSync=safeWrite;
+safeWrite=function(k,v){
+  const ok=_swSync(k,v);
+  if(ok&&k==='tep_inventory'){invDirtyUntil=Date.now()+20000;clearTimeout(invTimer);invTimer=setTimeout(pushInventoryChanges,1500)}
+  else if(ok&&k==='tep_chemical_inventory'){chemDirtyUntil=Date.now()+20000;clearTimeout(chemTimer);chemTimer=setTimeout(pushChemicalChanges,1500)}
+  return ok;
+};
+const inventoryItemsPayload=()=>inventory.map(x=>({id:x.id,name:x.name,category:x.category,stock:Number(x.stock)||0,unit:x.unit||'',icon:x.icon||'🧪'}));
+const chemPayload=()=>CHEMICALS.map(c=>({id:c.id,name:c.name,category:c.category,quantity:c.quantity,unit:'',location:c.location,remarks:c.remarks}));
+async function pushInventoryChanges(){
+  const cur=new Map(inventory.map(x=>[x.id,{stock:Number(x.stock)||0,sig:invSig(x)}]));
+  let structural=cur.size!==invSnap.size;const deltas=[];
+  cur.forEach((v,id)=>{const o=invSnap.get(id);if(!o||o.sig!==v.sig)structural=true;else if(o.stock!==v.stock)deltas.push({id:id,delta:v.stock-o.stock})});
+  if(structural){
+    if(!adminOK||!inventory.length||!ackGet('tep_inv_ack')){snapInv();return}   // only a signed-in admin changes the item list, and only after the first upload
+    try{await sendBorrowRecordToDrive({action:'syncInventory',items:inventoryItemsPayload()});snapInv()}catch(e){}
+    return;
+  }
+  if(deltas.length){try{await sendBorrowRecordToDrive({action:'adjustStock',changes:deltas});snapInv()}catch(e){}}
+}
+async function pushChemicalChanges(){
+  if(!adminOK||!CHEMICALS.length||!ackGet('tep_chem_ack'))return;
+  try{await sendBorrowRecordToDrive({action:'syncChemicals',chemicals:chemPayload()})}catch(e){}
+}
+async function pushInventoryNow(){
+  if(!adminOK)return;
+  if(!inventory.length)return alert('There is no inventory on this device to upload.');
+  if(!confirm('Replace the inventory in Google Sheets with the '+inventory.length+' items on this device? Phones and other computers will then show this list.'))return;
+  try{await sendBorrowRecordToDrive({action:'syncInventory',items:inventoryItemsPayload()});ackSet('tep_inv_ack');pendingUpload.inv=false;snapInv();invDirtyUntil=Date.now()+20000;adminSyncNote();alert('Inventory sent to Google Sheets. Other devices will show it within about a minute.')}
+  catch(e){alert('Could not send to Google Sheets: '+e.message)}
+}
+async function pushChemicalsNow(){
+  if(!adminOK)return;
+  if(!CHEMICALS.length)return alert('There are no chemicals on this device to upload.');
+  if(!confirm('Replace the chemical list in Google Sheets with the '+CHEMICALS.length+' chemicals on this device? Phones and other computers will then show this list.'))return;
+  try{await sendBorrowRecordToDrive({action:'syncChemicals',chemicals:chemPayload()});ackSet('tep_chem_ack');pendingUpload.chem=false;chemDirtyUntil=Date.now()+20000;adminSyncNote();alert('Chemical list sent to Google Sheets. Other devices will show it within about a minute.')}
+  catch(e){alert('Could not send to Google Sheets: '+e.message)}
+}
+(function(){
+  lid('inventoryTab').querySelector('.row.between').insertAdjacentHTML('beforeend','<button class="outline" onclick="pushInventoryNow()">☁ Upload inventory to Google Sheet</button>');
+  const cb=[...document.querySelectorAll('#chemicalsTab button')].find(b=>/CSV/.test(b.textContent));
+  const btn='<button class="outline" onclick="pushChemicalsNow()">☁ Upload chemical list to Google Sheet</button>';
+  if(cb)cb.insertAdjacentHTML('beforebegin',btn);else lid('chemicalsTab').insertAdjacentHTML('afterbegin','<div class="row" style="margin-bottom:10px">'+btn+'</div>');
+  document.querySelector('.adminTabs').insertAdjacentHTML('afterend','<div id="adminSyncNote" class="panel hidden" style="border:2px solid #f59e0b"></div>');
+})();
+function adminSyncNote(){
+  const n=lid('adminSyncNote');if(!n)return;
+  const parts=[];if(pendingUpload.inv)parts.push('inventory (Inventory tab)');if(pendingUpload.chem)parts.push('chemical list (Chemicals tab)');
+  if(!parts.length){n.classList.add('hidden');return}
+  n.classList.remove('hidden');n.innerHTML='<b>⚠ Not shared yet:</b> this device has a '+parts.join(' and ')+' that Google Sheets does not have. Press the <b>☁ Upload … to Google Sheet</b> button, so phones and other computers show the same data.';
+}
+const _atNote=adminTab;adminTab=function(t){_atNote(t);adminSyncNote()};
+
 /* ---------- start ---------- */
 renderTopMenu();adminBadges();restoreSession();
-setTimeout(loadDrivePhotos,1200);
+initDrivePhotos();setTimeout(refreshChemicals,600);setTimeout(refreshInventory,900);
 
 </script>
 </body></html>
