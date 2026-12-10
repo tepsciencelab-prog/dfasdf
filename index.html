@@ -307,6 +307,11 @@ body.onGate .topin>button,body.onGate .topMenuWrap{display:none}
 #inventoryRows img{object-fit:contain!important}
 
 @media(max-width:700px){#bgDeco::before{animation:none;-webkit-mask-image:none;mask-image:none}}
+
+.syncBar{margin:10px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:#f4f8ff}
+.syncRow{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;font-size:14px}
+.syncBtns{display:flex;flex-wrap:wrap;gap:8px}
+.drvLink{display:inline-flex;align-items:center;padding:8px 12px;border-radius:12px;background:#e8efff;color:var(--blue);font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap}
 </style>
 </head><body>
 <div class="school-masthead">
@@ -385,7 +390,7 @@ body.onGate .topin>button,body.onGate .topMenuWrap{display:none}
 const GOOGLE_DRIVE_WEB_APP_URL='https://script.google.com/macros/s/AKfycbzIGFEOktL4xZYkTkpKh_DxteBGScOh4gNWyuduACoLm8TL0WyNYoW6DVbcRMbkwvOW/exec';
 async function sendBorrowRecordToDrive(payload){
   // Apps Script accepts this simple POST body; no-cors means the browser cannot read its reply.
-  return fetch(GOOGLE_DRIVE_WEB_APP_URL,{method:'POST',mode:'no-cors',body:JSON.stringify(payload),cashe:'no-cashe'});
+  return fetch(GOOGLE_DRIVE_WEB_APP_URL,{method:'POST',mode:'no-cors',body:JSON.stringify(payload)});
 }
 function bytesToBase64(bytes){let binary='';const chunk=0x8000;for(let i=0;i<bytes.length;i+=chunk)binary+=String.fromCharCode(...bytes.subarray(i,i+chunk));return btoa(binary)}
 const DEFAULTS=[{"id":"inv001","name":"Blood Lancets (boxes)","category":"Consumables","stock":3,"icon":"🩸","photo":""},{"id":"inv002","name":"Copper Wire (roll)","category":"Consumables","stock":1,"icon":"🧵","photo":""},{"id":"inv003","name":"Face Mask (box)","category":"Consumables","stock":1,"icon":"😷","photo":""},{"id":"inv004","name":"Glass Slides (boxes)","category":"Consumables","stock":7,"icon":"🧫","photo":""},{"id":"inv005","name":"Laboratory Gloves (box)","category":"Consumables","stock":1,"icon":"🧤","photo":""},{"id":"inv006","name":"Litmus Paper (blue) (tubes)","category":"Consumables","stock":14,"icon":"🧪","photo":""},{"id":"inv007","name":"Litmus Paper (red) (tubes)","category":"Consumables","stock":8,"icon":"🧪","photo":""},{"id":"inv008","name":"Magnesium Wire (rolls)","category":"Consumables","stock":5,"icon":"🧵","photo":""},{"id":"inv009","name":"pH Test Paper (boxes)","category":"Consumables","stock":5,"icon":"🧪","photo":""},{"id":"inv010","name":"Rubber Band (box)","category":"Consumables","stock":1,"icon":"➰","photo":""},{"id":"inv011","name":"Steel Wool (pieces)","category":"Consumables","stock":3,"icon":"🧶","photo":""},{"id":"inv012","name":"Tin Wire (roll)","category":"Consumables","stock":1,"icon":"🧵","photo":""},{"id":"inv013","name":"Alcohol Lamp","category":"Lab Apparatus","stock":46,"icon":"🔥","photo":""},{"id":"inv014","name":"Laboratory Thermometer","category":"Lab Apparatus","stock":25,"icon":"🌡️","photo":""},{"id":"inv015","name":"Beaker (1000 ml)","category":"Lab Apparatus","stock":9,"icon":"🧪","photo":""},{"id":"inv016","name":"Beaker (600 ml)","category":"Lab Apparatus","stock":26,"icon":"🧪","photo":""},{"id":"inv017","name":"Beaker (500 ml)","category":"Lab Apparatus","stock":7,"icon":"🧪","photo":""},{"id":"inv018","name":"Beaker (400 ml)","category":"Lab Apparatus","stock":13,"icon":"🧪","photo":""},{"id":"inv019","name":"Beaker (250 ml)","category":"Lab Apparatus","stock":33,"icon":"🧪","photo":""},{"id":"inv020","name":"Beaker (150 ml)","category":"Lab Apparatus","stock":21,"icon":"🧪","photo":""},{"id":"inv021","name":"Beaker (100 ml)","category":"Lab Apparatus","stock":15,"icon":"🧪","photo":""},{"id":"inv022","name":"Beaker (50 ml)","category":"Lab Apparatus","stock":31,"icon":"🧪","photo":""},{"id":"inv023","name":"Bunsen Burner","category":"Lab Apparatus","stock":79,"icon":"🔥","photo":""},{"id":"inv024","name":"Burette (glass)","category":"Lab Apparatus","stock":15,"icon":"🧪","photo":""},{"id":"inv025","name":"Burette Clamp","category":"Lab Apparatus","stock":14,"icon":"🗜️","photo":""},{"id":"inv026","name":"Cork Borer","category":"Lab Apparatus","stock":24,"icon":"🧰","photo":""},{"id":"inv027","name":"Crucible (body)","category":"Lab Apparatus","stock":39,"icon":"🥣","photo":""},{"id":"inv028","name":"Crucible Cover","category":"Lab Apparatus","stock":34,"icon":"🥣","photo":""},{"id":"inv029","name":"Crucible Tong","category":"Lab Apparatus","stock":50,"icon":"🗜️","photo":""},{"id":"inv030","name":"Dissecting Pan","category":"Lab Apparatus","stock":26,"icon":"🧫","photo":""},{"id":"inv031","name":"Dissecting Set","category":"Lab Apparatus","stock":13,"icon":"🧰","photo":""},{"id":"inv032","name":"Distilling Flask (1000 ml)","category":"Lab Apparatus","stock":2,"icon":"⚗️","photo":""},{"id":"inv033","name":"Distilling Flask (500 ml)","category":"Lab Apparatus","stock":9,"icon":"⚗️","photo":""},{"id":"inv034","name":"Distilling Flask (250 ml)","category":"Lab Apparatus","stock":12,"icon":"⚗️","photo":""},{"id":"inv035","name":"Distillation Set","category":"Lab Apparatus","stock":4,"icon":"⚗️","photo":""},{"id":"inv036","name":"Erlenmeyer Flask (250 ml)","category":"Lab Apparatus","stock":39,"icon":"⚗️","photo":""},{"id":"inv037","name":"Erlenmeyer Flask (200 ml)","category":"Lab Apparatus","stock":7,"icon":"⚗️","photo":""},{"id":"inv038","name":"Erlenmeyer Flask (150 ml)","category":"Lab Apparatus","stock":5,"icon":"⚗️","photo":""},{"id":"inv039","name":"Erlenmeyer Flask (125 ml)","category":"Lab Apparatus","stock":16,"icon":"⚗️","photo":""},{"id":"inv040","name":"Erlenmeyer Flask (100 ml)","category":"Lab Apparatus","stock":7,"icon":"⚗️","photo":""},{"id":"inv041","name":"Eye Protector (goggles)","category":"Lab Apparatus","stock":4,"icon":"🥽","photo":""},{"id":"inv042","name":"Evaporating Dish (porcelain)","category":"Lab Apparatus","stock":9,"icon":"🥣","photo":""},{"id":"inv043","name":"Fish Tail","category":"Lab Apparatus","stock":54,"icon":"🧪","photo":""},{"id":"inv044","name":"Florence Flask (500 ml)","category":"Lab Apparatus","stock":6,"icon":"⚗️","photo":""},{"id":"inv045","name":"Florence Flask (250 ml)","category":"Lab Apparatus","stock":4,"icon":"⚗️","photo":""},{"id":"inv046","name":"Florence Flask (150 ml)","category":"Lab Apparatus","stock":2,"icon":"⚗️","photo":""},{"id":"inv047","name":"Funnel (plastic, small)","category":"Lab Apparatus","stock":10,"icon":"🔻","photo":""},{"id":"inv048","name":"Funnel (plastic, medium)","category":"Lab Apparatus","stock":3,"icon":"🔻","photo":""},{"id":"inv049","name":"Funnel (glass, medium)","category":"Lab Apparatus","stock":5,"icon":"🔻","photo":""},{"id":"inv050","name":"Funnel (glass, large)","category":"Lab Apparatus","stock":7,"icon":"🔻","photo":""},{"id":"inv051","name":"Funnel Large (plastic, white)","category":"Lab Apparatus","stock":4,"icon":"🔻","photo":""},{"id":"inv052","name":"Funnel Large (green)","category":"Lab Apparatus","stock":1,"icon":"🔻","photo":""},{"id":"inv053","name":"Funnel Large (orange)","category":"Lab Apparatus","stock":1,"icon":"🔻","photo":""},{"id":"inv054","name":"Glass Tubing / Capillary Tubing (box)","category":"Lab Apparatus","stock":8,"icon":"🧪","photo":""},{"id":"inv055","name":"Graduated Cylinder (no graduation marks)","category":"Lab Apparatus","stock":3,"icon":"🧪","photo":""},{"id":"inv056","name":"Graduated Cylinder (50 ml)","category":"Lab Apparatus","stock":17,"icon":"🧪","photo":""},{"id":"inv057","name":"Graduated Cylinder (25 ml)","category":"Lab Apparatus","stock":7,"icon":"🧪","photo":""},{"id":"inv058","name":"Graduated Cylinder (10 ml)","category":"Lab Apparatus","stock":24,"icon":"🧪","photo":""},{"id":"inv059","name":"Graduated Cylinder (additional 10 ml)","category":"Lab Apparatus","stock":8,"icon":"🧪","photo":""},{"id":"inv060","name":"Iron Clamps","category":"Lab Apparatus","stock":30,"icon":"🗜️","photo":""},{"id":"inv061","name":"Iron Holders","category":"Lab Apparatus","stock":24,"icon":"🗜️","photo":""},{"id":"inv062","name":"Iron Rings","category":"Lab Apparatus","stock":17,"icon":"⭕","photo":""},{"id":"inv063","name":"Iron Stand","category":"Lab Apparatus","stock":19,"icon":"🧰","photo":""},{"id":"inv064","name":"Magnifying Glass (big, glass)","category":"Lab Apparatus","stock":7,"icon":"🔍","photo":""},{"id":"inv065","name":"Magnifying Glass (small, glass)","category":"Lab Apparatus","stock":6,"icon":"🔍","photo":""},{"id":"inv066","name":"Magnifying Glass (small, plastic)","category":"Lab Apparatus","stock":4,"icon":"🔍","photo":""},{"id":"inv067","name":"Mortar (big)","category":"Lab Apparatus","stock":11,"icon":"🥣","photo":""},{"id":"inv068","name":"Pestle (big)","category":"Lab Apparatus","stock":8,"icon":"🥣","photo":""},{"id":"inv069","name":"Mortar (small)","category":"Lab Apparatus","stock":10,"icon":"🥣","photo":""},{"id":"inv070","name":"Pestle (small)","category":"Lab Apparatus","stock":9,"icon":"🥣","photo":""},{"id":"inv071","name":"Petri Dish (15 x 100 mm with cover)","category":"Lab Apparatus","stock":5,"icon":"🧫","photo":""},{"id":"inv072","name":"Petri Dish (15 x 100 mm bottom)","category":"Lab Apparatus","stock":2,"icon":"🧫","photo":""},{"id":"inv073","name":"Petri Dish (big, new)","category":"Lab Apparatus","stock":5,"icon":"🧫","photo":""},{"id":"inv074","name":"Pipette","category":"Lab Apparatus","stock":36,"icon":"💧","photo":""},{"id":"inv075","name":"Pinch Cock","category":"Lab Apparatus","stock":30,"icon":"🗜️","photo":""},{"id":"inv076","name":"Pneumatic Trough (glass, large bowl)","category":"Lab Apparatus","stock":11,"icon":"🧪","photo":""},{"id":"inv077","name":"Reagent Bottle","category":"Lab Apparatus","stock":31,"icon":"🧴","photo":""},{"id":"inv078","name":"Rubber Cork (black)","category":"Lab Apparatus","stock":156,"icon":"⚗️","photo":""},{"id":"inv079","name":"Rubber Suction / Aspirator","category":"Lab Apparatus","stock":22,"icon":"💧","photo":""},{"id":"inv080","name":"Spatula (porcelain)","category":"Lab Apparatus","stock":11,"icon":"🧰","photo":""},{"id":"inv081","name":"Spatula (stainless)","category":"Lab Apparatus","stock":42,"icon":"🧰","photo":""},{"id":"inv082","name":"Spot Plate (porcelain)","category":"Lab Apparatus","stock":25,"icon":"🧫","photo":""},{"id":"inv083","name":"Stirring Rod (glass)","category":"Lab Apparatus","stock":37,"icon":"🧪","photo":""},{"id":"inv084","name":"Test Tube Brush","category":"Lab Apparatus","stock":47,"icon":"🧹","photo":""},{"id":"inv085","name":"Test Tube Holder","category":"Lab Apparatus","stock":60,"icon":"🗜️","photo":""},{"id":"inv086","name":"Test Tube (9820, Pyrex)","category":"Lab Apparatus","stock":16,"icon":"🧪","photo":""},{"id":"inv087","name":"Test Tube (Pyrex Vista)","category":"Lab Apparatus","stock":3,"icon":"🧪","photo":""},{"id":"inv088","name":"Test Tube (no brand)","category":"Lab Apparatus","stock":5,"icon":"🧪","photo":""},{"id":"inv089","name":"Test Tube (medium)","category":"Lab Apparatus","stock":15,"icon":"🧪","photo":""},{"id":"inv090","name":"Test Tube (large)","category":"Lab Apparatus","stock":50,"icon":"🧪","photo":""},{"id":"inv091","name":"Test Tube (with cap)","category":"Lab Apparatus","stock":16,"icon":"🧪","photo":""},{"id":"inv092","name":"Test Tube Rack (metal wire)","category":"Lab Apparatus","stock":7,"icon":"🧰","photo":""},{"id":"inv093","name":"Test Tube Rack (wooden)","category":"Lab Apparatus","stock":17,"icon":"🧰","photo":""},{"id":"inv094","name":"Test Tube Rack (plastic, white)","category":"Lab Apparatus","stock":27,"icon":"🧰","photo":""},{"id":"inv095","name":"Thistle Tube (glass)","category":"Lab Apparatus","stock":2,"icon":"🧪","photo":""},{"id":"inv096","name":"Triangular Pipe Clay","category":"Lab Apparatus","stock":14,"icon":"🧪","photo":""},{"id":"inv097","name":"Tripod","category":"Lab Apparatus","stock":43,"icon":"🧰","photo":""},{"id":"inv098","name":"Tweezer","category":"Lab Apparatus","stock":15,"icon":"🗜️","photo":""},{"id":"inv099","name":"U-Tube Manometer","category":"Lab Apparatus","stock":6,"icon":"🧪","photo":""},{"id":"inv100","name":"Volumetric Flask (250 ml, Pyrex)","category":"Lab Apparatus","stock":4,"icon":"⚗️","photo":""},{"id":"inv101","name":"Volumetric Flask (150 ml, with cover)","category":"Lab Apparatus","stock":6,"icon":"⚗️","photo":""},{"id":"inv102","name":"Volumetric Flask (50 ml, with cover)","category":"Lab Apparatus","stock":6,"icon":"⚗️","photo":""},{"id":"inv103","name":"Watch Glass (green)","category":"Lab Apparatus","stock":19,"icon":"🧪","photo":""},{"id":"inv104","name":"Watch Glass (white)","category":"Lab Apparatus","stock":23,"icon":"🧪","photo":""},{"id":"inv105","name":"Clear Glass (small)","category":"Lab Apparatus","stock":4,"icon":"🧪","photo":""},{"id":"inv106","name":"Clear Glass (medium)","category":"Lab Apparatus","stock":7,"icon":"🧪","photo":""},{"id":"inv107","name":"Clear Glass (big)","category":"Lab Apparatus","stock":4,"icon":"🧪","photo":""},{"id":"inv108","name":"Water Bath","category":"Lab Apparatus","stock":22,"icon":"🧪","photo":""},{"id":"inv109","name":"Wire Gauze (functional)","category":"Lab Apparatus","stock":52,"icon":"🧰","photo":""},{"id":"inv110","name":"Wooden Cork","category":"Lab Apparatus","stock":63,"icon":"⚗️","photo":""},{"id":"inv111","name":"Binocular Microscope","category":"Lab Equipment","stock":1,"icon":"🔬","photo":""},{"id":"inv112","name":"Centrifuge","category":"Lab Equipment","stock":1,"icon":"⚙️","photo":""},{"id":"inv113","name":"Digital Microscope (with TV)","category":"Lab Equipment","stock":1,"icon":"🔬","photo":""},{"id":"inv114","name":"Laboratory Incubator (50 L)","category":"Lab Equipment","stock":1,"icon":"🌡️","photo":""},{"id":"inv115","name":"Autoclave Pressure Steam Sterilizer","category":"Lab Equipment","stock":1,"icon":"⚙️","photo":""},{"id":"inv116","name":"Electric Microscope (serviceable)","category":"Lab Equipment","stock":6,"icon":"🔬","photo":""},{"id":"inv117","name":"AC-DC Adaptor (Spark Time)","category":"Physics Apparatus","stock":4,"icon":"🔌","photo":""},{"id":"inv118","name":"Alligator Clip (red)","category":"Physics Apparatus","stock":15,"icon":"🔌","photo":""},{"id":"inv119","name":"Alligator Clip (black)","category":"Physics Apparatus","stock":18,"icon":"🔌","photo":""},{"id":"inv120","name":"Aluminum Level","category":"Physics Apparatus","stock":3,"icon":"📏","photo":""},{"id":"inv121","name":"Aluminum Rod","category":"Physics Apparatus","stock":45,"icon":"📏","photo":""},{"id":"inv122","name":"Ammeter","category":"Physics Apparatus","stock":16,"icon":"⚡","photo":""},{"id":"inv123","name":"Analytical Balance","category":"Physics Apparatus","stock":1,"icon":"⚖️","photo":""},{"id":"inv124","name":"Aneroid Barometer Set","category":"Physics Apparatus","stock":1,"icon":"🌡️","photo":""},{"id":"inv125","name":"Bar Magnet","category":"Physics Apparatus","stock":5,"icon":"🧲","photo":""},{"id":"inv126","name":"Barometer (small)","category":"Physics Apparatus","stock":3,"icon":"🌡️","photo":""},{"id":"inv127","name":"Barometer (large)","category":"Physics Apparatus","stock":10,"icon":"🌡️","photo":""},{"id":"inv128","name":"Basic Electronics Kit","category":"Physics Apparatus","stock":5,"icon":"🔌","photo":""},{"id":"inv129","name":"Bi-Convex Lens","category":"Physics Apparatus","stock":40,"icon":"🔍","photo":""},{"id":"inv130","name":"Bi-Concave Lens","category":"Physics Apparatus","stock":42,"icon":"🔍","photo":""},{"id":"inv131","name":"Boss Head Clamp Holder","category":"Physics Apparatus","stock":6,"icon":"🗜️","photo":""},{"id":"inv132","name":"Calorimeter Cap (aluminum)","category":"Physics Apparatus","stock":10,"icon":"🧪","photo":""},{"id":"inv133","name":"Clear Glass / Slabs","category":"Physics Apparatus","stock":12,"icon":"🧪","photo":""},{"id":"inv134","name":"Desiccator","category":"Physics Apparatus","stock":1,"icon":"🧪","photo":""},{"id":"inv135","name":"Flashlight (Everyday)","category":"Physics Apparatus","stock":2,"icon":"🔦","photo":""},{"id":"inv136","name":"Flashlight (Panasonic)","category":"Physics Apparatus","stock":1,"icon":"🔦","photo":""},{"id":"inv137","name":"Force Table","category":"Physics Apparatus","stock":4,"icon":"⚖️","photo":""},{"id":"inv138","name":"Galvanometer","category":"Physics Apparatus","stock":14,"icon":"⚡","photo":""},{"id":"inv139","name":"Globe","category":"Physics Apparatus","stock":2,"icon":"🌐","photo":""},{"id":"inv140","name":"Hanger","category":"Physics Apparatus","stock":2,"icon":"🪝","photo":""},{"id":"inv141","name":"Hooked Mass (500 g)","category":"Physics Apparatus","stock":2,"icon":"⚖️","photo":""},{"id":"inv142","name":"Hooked Mass (250 g)","category":"Physics Apparatus","stock":5,"icon":"⚖️","photo":""},{"id":"inv143","name":"Hydrometer","category":"Physics Apparatus","stock":10,"icon":"🌡️","photo":""},{"id":"inv144","name":"Linear Expansion Apparatus","category":"Physics Apparatus","stock":11,"icon":"📏","photo":""},{"id":"inv145","name":"Magnetic Compass (small)","category":"Physics Apparatus","stock":6,"icon":"🧭","photo":""},{"id":"inv146","name":"Magnetic Compass (medium)","category":"Physics Apparatus","stock":6,"icon":"🧭","photo":""},{"id":"inv147","name":"Magnetic Compass (large)","category":"Physics Apparatus","stock":6,"icon":"🧭","photo":""},{"id":"inv148","name":"Marble (big)","category":"Physics Apparatus","stock":15,"icon":"⚪","photo":""},{"id":"inv149","name":"Marble (small)","category":"Physics Apparatus","stock":94,"icon":"⚪","photo":""},{"id":"inv150","name":"Mechanical Pliers","category":"Physics Apparatus","stock":6,"icon":"🧰","photo":""},{"id":"inv151","name":"Meter Stick","category":"Physics Apparatus","stock":25,"icon":"📏","photo":""},{"id":"inv152","name":"Metal Ball (big)","category":"Physics Apparatus","stock":1,"icon":"⚪","photo":""},{"id":"inv153","name":"Metal Ball (small)","category":"Physics Apparatus","stock":9,"icon":"⚪","photo":""},{"id":"inv154","name":"Milliamperes DC (Kyuritsu)","category":"Physics Apparatus","stock":5,"icon":"⚡","photo":""},{"id":"inv155","name":"Micrometer","category":"Physics Apparatus","stock":10,"icon":"📏","photo":""},{"id":"inv156","name":"Motor Light","category":"Physics Apparatus","stock":2,"icon":"💡","photo":""},{"id":"inv157","name":"Multimeter / Multi-tester (Sanwa)","category":"Physics Apparatus","stock":2,"icon":"⚡","photo":""},{"id":"inv158","name":"Projectile","category":"Physics Apparatus","stock":4,"icon":"🎯","photo":""},{"id":"inv159","name":"Protractor (big, yellow)","category":"Physics Apparatus","stock":5,"icon":"📐","photo":""},{"id":"inv160","name":"Protractor (small, plastic)","category":"Physics Apparatus","stock":2,"icon":"📐","photo":""},{"id":"inv161","name":"Prism (big)","category":"Physics Apparatus","stock":5,"icon":"🔺","photo":""},{"id":"inv162","name":"Prism (small)","category":"Physics Apparatus","stock":11,"icon":"🔺","photo":""},{"id":"inv163","name":"Pulley (double)","category":"Physics Apparatus","stock":42,"icon":"⚙️","photo":""},{"id":"inv164","name":"Pulley (single)","category":"Physics Apparatus","stock":28,"icon":"⚙️","photo":""},{"id":"inv165","name":"Ring & Ball Apparatus","category":"Physics Apparatus","stock":2,"icon":"⚙️","photo":""},{"id":"inv166","name":"Rheostat","category":"Physics Apparatus","stock":7,"icon":"⚡","photo":""},{"id":"inv167","name":"Round Magnet","category":"Physics Apparatus","stock":19,"icon":"🧲","photo":""},{"id":"inv168","name":"Ruler (plastic)","category":"Physics Apparatus","stock":36,"icon":"📏","photo":""},{"id":"inv169","name":"Safety Switch","category":"Physics Apparatus","stock":4,"icon":"🔌","photo":""},{"id":"inv170","name":"Set of Weights (set)","category":"Physics Apparatus","stock":7,"icon":"⚖️","photo":""},{"id":"inv171","name":"Slotted Weight (500 g)","category":"Physics Apparatus","stock":2,"icon":"⚖️","photo":""},{"id":"inv172","name":"Slotted Weight (100 g)","category":"Physics Apparatus","stock":9,"icon":"⚖️","photo":""},{"id":"inv173","name":"Slotted Weight (50 g)","category":"Physics Apparatus","stock":2,"icon":"⚖️","photo":""},{"id":"inv174","name":"Slotted Weight (20 g)","category":"Physics Apparatus","stock":4,"icon":"⚖️","photo":""},{"id":"inv175","name":"Slotted Weight (10 g)","category":"Physics Apparatus","stock":2,"icon":"⚖️","photo":""},{"id":"inv176","name":"Spring Balance (new)","category":"Physics Apparatus","stock":17,"icon":"⚖️","photo":""},{"id":"inv177","name":"Spring Balance (old)","category":"Physics Apparatus","stock":18,"icon":"⚖️","photo":""},{"id":"inv178","name":"Slinky (metal)","category":"Physics Apparatus","stock":9,"icon":"🌀","photo":""},{"id":"inv179","name":"String (red)","category":"Physics Apparatus","stock":2,"icon":"🧵","photo":""},{"id":"inv180","name":"Stopwatch (Diamond, functional)","category":"Physics Apparatus","stock":13,"icon":"⏱️","photo":""},{"id":"inv181","name":"Steam Boiler","category":"Physics Apparatus","stock":14,"icon":"♨️","photo":""},{"id":"inv182","name":"Switch","category":"Physics Apparatus","stock":5,"icon":"🔌","photo":""},{"id":"inv183","name":"Tuning Fork (metal, set)","category":"Physics Apparatus","stock":4,"icon":"🎵","photo":""},{"id":"inv184","name":"Tuning Fork (aluminum)","category":"Physics Apparatus","stock":10,"icon":"🎵","photo":""},{"id":"inv185","name":"Telescope","category":"Physics Apparatus","stock":1,"icon":"🔭","photo":""},{"id":"inv186","name":"Triangular File","category":"Physics Apparatus","stock":10,"icon":"🧰","photo":""},{"id":"inv187","name":"U-Magnet","category":"Physics Apparatus","stock":10,"icon":"🧲","photo":""},{"id":"inv188","name":"Vernier Caliper","category":"Physics Apparatus","stock":6,"icon":"📏","photo":""},{"id":"inv189","name":"Mini Surface Wave Projecting Device (Dae Ryuk)","category":"Physics Apparatus","stock":2,"icon":"〰️","photo":""},{"id":"inv190","name":"Orbit Molecular Building System","category":"Physics Apparatus","stock":1,"icon":"🧬","photo":""},{"id":"inv191","name":"Smart TV (newly acquired)","category":"Lab Equipment","stock":3,"icon":"📺","photo":""},{"id":"inv192","name":"Laboratory Tray (newly acquired)","category":"Lab Apparatus","stock":6,"icon":"🧰","photo":""},{"id":"inv193","name":"Screw Driver Set (newly acquired)","category":"Lab Equipment","stock":1,"icon":"🧰","photo":""},{"id":"inv194","name":"Adaptor (newly acquired)","category":"Physics Apparatus","stock":4,"icon":"🔌","photo":""},{"id":"inv195","name":"Digital Multimeter (newly acquired)","category":"Physics Apparatus","stock":4,"icon":"⚡","photo":""},{"id":"inv196","name":"Digital Weighing Scale (newly acquired)","category":"Lab Equipment","stock":5,"icon":"⚖️","photo":""}];
@@ -1319,6 +1324,167 @@ function adminSyncNote(){
   n.classList.remove('hidden');n.innerHTML='<b>⚠ Not shared yet:</b> this device has a '+parts.join(' and ')+' that Google Sheets does not have. Press the <b>☁ Upload … to Google Sheet</b> button, so phones and other computers show the same data.';
 }
 const _atNote=adminTab;adminTab=function(t){_atNote(t);adminSyncNote()};
+
+/* ---------- admin login + lab requests + receipts live on Google, so every device shows the same data ---------- */
+let adminToken='',labPublic=safeRead('tep_cache_labpub',[]);if(!Array.isArray(labPublic))labPublic=[];
+async function sha256Hex(t){
+  if(!(window.crypto&&crypto.subtle))throw new Error('This browser cannot sign in here. Please open the website from its https address.');
+  const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));
+  return Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('');
+}
+const pwHash=p=>sha256Hex('tepsl:'+p);
+async function adminCall(action,params,ms){
+  const r=await jsonp(Object.assign({action:action,token:adminToken},params||{}),ms||30000);
+  if(r&&r.code==='AUTH'){adminSessionEnded('Your admin session ended. Please sign in again.');throw new Error('Please sign in again.')}
+  if(!r||!r.success)throw new Error((r&&r.message)||'The request failed.');
+  return r;
+}
+function adminSessionEnded(msg){
+  adminOK=false;adminToken='';userRole=null;renderTopMenu();
+  showScreen('adminScreen');openAdmin();
+  const m=lid('loginMsg');if(m)m.textContent=msg||'';
+}
+renderAdminLogin=function(){
+  const box=lid('adminLogin');if(!box)return;
+  box.innerHTML=`<h2>Admin login</h2><p class="hint">The same login works on every phone and computer.</p><div class="fieldgrid"><div class="field"><label>USERNAME</label><input id="loginUser" autocomplete="off" autocapitalize="off" spellcheck="false"></div><div class="field"><label>PASSWORD</label><input id="loginPass" type="password" autocomplete="new-password" onkeydown="if(event.key==='Enter')loginAdmin()"></div></div><button style="margin-top:12px" onclick="loginAdmin()">Sign in</button><div class="gateMsg" id="loginMsg" aria-live="polite"></div>`;
+};
+loginAdmin=async function(){
+  const m=lid('loginMsg'),u=lid('loginUser').value.trim(),p=lid('loginPass').value;
+  if(!u||!p){m.textContent='Enter the username and password.';return}
+  m.textContent='Signing in…';
+  let r;
+  try{r=await jsonp({action:'adminLogin',user:u,h:await pwHash(p)},30000)}
+  catch(e){m.textContent=/https/.test(e.message)?e.message:'Could not reach Google. Check the internet connection and try again.';return}
+  if(!r||!r.success){m.textContent=(r&&r.message)||'Incorrect username or password.';lid('loginPass').value='';return}
+  adminToken=r.token;adminOK=true;userRole='admin';settings.user=r.user;lid('loginPass').value='';
+  openAdmin();renderTopMenu();adminLoadAll();
+  if(r.isDefault)setTimeout(()=>alert('You are still using the starting password. Please change it in Settings, so only the laboratory in-charge can sign in.'),600);
+};
+const _loSrv=logoutAdmin;
+logoutAdmin=function(){const t=adminToken;adminToken='';if(t)jsonp({action:'adminLogout',token:t},8000).catch(()=>{});_loSrv()};
+saveSettings=async function(){
+  const u=lid('setUser').value.trim(),p=lid('setPass').value;
+  if(u.length<3)return alert('The username must be at least 3 characters.');
+  if(p&&p.length<8)return alert('The new password must be at least 8 characters.');
+  try{await adminCall('adminChangeLogin',{user:u,h:p?await pwHash(p):''});settings.user=u;lid('setPass').value='';alert(p?'Admin username and password updated on every device.':'Admin username updated. The password was not changed.')}
+  catch(e){alert(e.message)}
+};
+
+/* load everything the admin needs from Google */
+async function loadLabAdmin(){
+  try{const r=await adminCall('adminGetLabRequests');labRequests=Array.isArray(r.requests)?r.requests:[];syncStats.lab=labRequests.length;syncStats.time=new Date();adminBadges();updateSyncBar();
+    const a=document.querySelector('.screen.active');if(a&&a.id==='adminScreen'){if(!lid('labreqTab').classList.contains('hidden'))renderLabAdmin();if(!lid('reportTab').classList.contains('hidden'))renderReport()}}
+  catch(e){}
+}
+async function loadReceiptsAdmin(){
+  try{
+    const r=await adminCall('adminGetReceipts',{},45000),srv=new Map((r.records||[]).filter(x=>x&&x.id).map(x=>[String(x.id),x]));
+    const localOnly=(Array.isArray(records)?records:[]).filter(x=>x&&x.id&&!srv.has(String(x.id)));
+    records=localOnly.concat([...srv.values()].reverse());
+    _swSync('tep_records',records);snapRecords();
+    if(localOnly.length)pushRecords(localOnly);       // older receipts that only exist on this device go up to Google
+    adminBadges();syncStats.time=new Date();updateSyncBar();
+    if(!lid('recordsTab').classList.contains('hidden')){renderRecords()}
+    if(!lid('dashboardTab').classList.contains('hidden')&&window.renderDashboard)renderDashboard();
+  }catch(e){}
+}
+function adminLoadAll(){loadLabAdmin();loadReceiptsAdmin()}
+const _atSrv=adminTab;
+adminTab=function(t){_atSrv(t);if(adminOK){if(t==='labreq'||t==='report')loadLabAdmin();if(t==='records'||t==='dashboard')loadReceiptsAdmin()}};
+
+/* receipts: every receipt gets a unique number and is sent to Google */
+nextReceiptId=function(){
+  const d=new Date(),al='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';
+  for(let i=0;i<4;i++)c+=al[Math.floor(Math.random()*al.length)];
+  return 'RCPT-'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+c;
+};
+let recSnap=new Map(),recTimer=0;
+const snapRecords=()=>{recSnap=new Map((Array.isArray(records)?records:[]).filter(x=>x&&x.id).map(x=>[String(x.id),JSON.stringify(x)]))};
+snapRecords();
+async function pushRecords(list){
+  for(let i=0;i<list.length;i+=20){
+    const part=list.slice(i,i+20);
+    try{await sendBorrowRecordToDrive({action:'upsertReceipts',token:adminToken,records:part});part.forEach(x=>recSnap.set(String(x.id),JSON.stringify(x)))}catch(e){}
+  }
+}
+function pushRecordsChanges(){
+  const ch=(Array.isArray(records)?records:[]).filter(x=>x&&x.id&&recSnap.get(String(x.id))!==JSON.stringify(x));
+  if(ch.length)pushRecords(ch);
+}
+const _swRec=safeWrite;
+safeWrite=function(k,v){const ok=_swRec(k,v);if(ok&&k==='tep_records'){clearTimeout(recTimer);recTimer=setTimeout(pushRecordsChanges,800)}return ok};
+const _eeSrv=eraseEverything;
+eraseEverything=function(){const before=Array.isArray(records)?records.length:0;_eeSrv();if(before>0&&(!Array.isArray(records)||records.length===0)){if(adminToken)adminCall('adminDeleteAllReceipts').catch(()=>{});snapRecords()}};
+
+/* teacher laboratory requests */
+async function refreshLabPublic(){
+  try{const r=await jsonp({action:'getLabRequestsPublic'},20000);
+    if(r&&r.success&&Array.isArray(r.requests)){labPublic=r.requests;_swSync('tep_cache_labpub',labPublic);if(lid('labRequestScreen').classList.contains('active'))renderLabRequestPublic();return true}}
+  catch(e){}
+  return false;
+}
+renderLabRequestPublic=function(){
+  const el=lid('labReqPublicList');if(!el)return;
+  const d=lid('labDate');if(d&&!d.min)d.min=new Date().toISOString().slice(0,10);
+  el.innerHTML=labPublic.length?labPublic.slice(0,40).map(r=>`<div class="reqRow"><span class="reqName">👩‍🏫 ${esc(r.teacher)}</span>${pill(r.status)}</div>`).join(''):'<p class="muted">No laboratory requests yet.</p>';
+};
+submitLabRequest=async function(){
+  const v=id=>lid(id).value.trim(),msg=lid('labReqMsg');msg.style.color='';
+  const teacher=v('labTeacher'),subject=v('labSubject'),date=v('labDate'),from=v('labTimeFrom'),to=v('labTimeTo');
+  if(!teacher||!subject||!date){msg.style.color='var(--bad)';msg.textContent='Please enter your name, the subject/class and the date needed.';return}
+  if(from&&to&&to<=from){msg.style.color='var(--bad)';msg.textContent='“Time to” must be later than “Time from”.';return}
+  const rq={id:'LAB-'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase(),teacher,subject,date,from,to,room:v('labRoom'),purpose:v('labPurpose')};
+  msg.textContent='Sending your request…';
+  try{await sendBorrowRecordToDrive({action:'submitLabRequest',request:rq})}catch(e){msg.style.color='var(--bad)';msg.textContent='Could not send your request. Check the internet connection and try again.';return}
+  ['labTeacher','labSubject','labDate','labRoom','labTimeFrom','labTimeTo','labPurpose'].forEach(id=>lid(id).value='');
+  labPublic.unshift({id:rq.id,teacher,status:'pending'});renderLabRequestPublic();
+  msg.textContent='✓ Request sent. Your name now appears in the list as Pending.';
+  setTimeout(async()=>{await refreshLabPublic();if(!labPublic.some(x=>x.id===rq.id)){await new Promise(z=>setTimeout(z,3000));await refreshLabPublic()}
+    if(!labPublic.some(x=>x.id===rq.id)){msg.style.color='var(--bad)';msg.textContent='⚠ We could not confirm that your request reached the laboratory. Please check the internet connection and send it again.'}},3500);
+};
+setLabStatus=async function(id,st){
+  const r=labRequests.find(x=>x.id===id);if(!r)return;
+  if(st==='rejected'&&!confirm('Reject the request of '+r.teacher+'?'))return;
+  try{await adminCall('adminSetLabStatus',{id:id,status:st});await loadLabAdmin();renderLabAdmin()}catch(e){alert(e.message)}
+};
+const _ssLab=showScreen;
+showScreen=function(id){_ssLab(id);if(id==='labRequestScreen')refreshLabPublic()};
+
+/* ---------- admin: all Google Sheets + Drive data in one place ---------- */
+let syncStats={lab:0,rec:0,time:null,msg:''};
+document.querySelector('.adminTabs').insertAdjacentHTML('afterend','<div id="adminSyncBar" class="syncBar"></div>');
+function updateSyncBar(msg){
+  if(msg!==undefined)syncStats.msg=msg;
+  const el=lid('adminSyncBar');if(!el)return;
+  syncStats.rec=Array.isArray(records)?records.length:0;
+  const t=syncStats.time?' · updated '+syncStats.time.toLocaleTimeString('en-PH',{hour:'2-digit',minute:'2-digit'}):'';
+  el.innerHTML='<div class="syncRow"><span>☁ <b>Google Sheets &amp; Drive</b> · '+syncStats.lab+' lab request(s) · '+syncStats.rec+' receipt(s)'+t+'</span><span class="syncBtns"><button class="small outline" onclick="adminRefreshAll()">↻ Refresh</button><button class="small outline" onclick="importFromDrive()">📥 Import old receipts from Drive</button></span></div>'+(syncStats.msg?'<div class="hint" aria-live="polite">'+esc(syncStats.msg)+'</div>':'');
+}
+function adminRefreshAll(){
+  if(!adminOK)return;updateSyncBar('Refreshing from Google…');invFetchedAt=0;adminLoadAll();refreshInventory();if(typeof refreshChemicals==='function')refreshChemicals();
+  setTimeout(()=>updateSyncBar(''),3000);
+}
+async function importFromDrive(){
+  if(!adminOK)return;
+  updateSyncBar('Importing old receipts from Google Drive… this can take a minute.');
+  let total=0;
+  try{
+    for(let i=0;i<12;i++){const r=await adminCall('adminImportDrive',{},90000);total+=r.imported||0;updateSyncBar('Importing… '+total+' old receipt(s) so far.');if(r.done)break}
+    ackSet('tep_drive_import_done');
+    await loadReceiptsAdmin();
+    updateSyncBar(total?('Imported '+total+' old receipt(s) from Google Drive.'):'No new receipts found in Google Drive.');
+  }catch(e){updateSyncBar('Import stopped: '+e.message)}
+}
+adminLoadAll=function(){loadLabAdmin();loadReceiptsAdmin().then(()=>{if(adminOK&&!ackGet('tep_drive_import_done'))importFromDrive()})};
+const _atBar=adminTab;adminTab=function(t){_atBar(t);updateSyncBar()};
+const _rrDrv=renderRecords;
+renderRecords=function(){
+  _rrDrv();
+  document.querySelectorAll('#recordsList .record').forEach(el=>{
+    const h=el.querySelector('h3'),rid=h&&h.firstChild?h.firstChild.textContent.trim():'',r=rid&&records.find(x=>String(x.id)===rid),row=el.querySelector('.row:not(.between)');
+    if(r&&r.pdfId&&row&&!row.querySelector('.drvLink'))row.insertAdjacentHTML('beforeend','<a class="drvLink" target="_blank" rel="noopener" href="https://drive.google.com/file/d/'+encodeURIComponent(r.pdfId)+'/view">☁ Drive PDF</a>');
+  });
+};
 
 /* ---------- start ---------- */
 renderTopMenu();adminBadges();restoreSession();
