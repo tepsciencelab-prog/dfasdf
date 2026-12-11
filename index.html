@@ -541,6 +541,48 @@ body.nfAdmin #nfWho{display:none}
 #dashboardTab .dashCols{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 @media(max-width:800px){#dashboardTab .dashCols{grid-template-columns:1fr}}
 #productGrid .stock{margin-bottom:14px!important}
+/* ---------- icon navigation for student / teacher (same style as admin) ---------- */
+.nfNav>button{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:14px;padding:8px 12px;border-radius:0;border-bottom:3px solid transparent;flex:none}
+.nfNav>button.on{background:#f2f6ff;border-bottom-color:var(--nf-blue);font-weight:700}
+.nfNav .nfIco{width:22px;height:22px}
+[data-nav=home] .nfIco{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z'/%3E%3C/svg%3E")}
+[data-nav=kiosk] .nfIco{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 21h14M9 18h6M12 18v-3M9.5 3.5l4 2-3.8 7.2-4-2zM14.5 9.5a5 5 0 0 1 1.5 8.5'/%3E%3C/svg%3E")}
+[data-nav=chem] .nfIco{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7.5 15h9'/%3E%3C/svg%3E")}
+[data-nav=lab] .nfIco{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4M8 15l2.5 2.5L16 13'/%3E%3C/svg%3E")}
+[data-nav=admin] .nfIco{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E")}
+
+/* ---------- smaller admin icons so every tab fits ---------- */
+#nfHeader .adminTabs{flex:none}
+.nfNav>.adminTabs{margin-left:auto}
+body.nfAdmin .nfNav{justify-content:normal}
+#nfHeader .adminTabs button[data-tab]{font-size:12.5px;padding:6px 8px;gap:4px}
+#nfHeader .adminTabs .nfIco{width:20px;height:20px}
+#nfHeader .adminTabs .redDot{right:2px;top:0;min-width:17px;height:17px;font-size:10px}
+#nfHeader .adminTabs .danger{padding:8px 12px;font-size:13px;margin-left:6px}
+body.nfAdmin .nfBrand img{height:54px}
+body.nfAdmin .nfBrand .nfLab{font-size:16px}
+
+/* ---------- phone: swipeable menus ---------- */
+@media(max-width:820px){
+ .nfHin{flex-wrap:wrap;gap:8px 10px;padding:10px 12px;min-height:0}
+ .nfRight{display:contents}
+ #nfWho{margin-left:auto}
+ .nfNav,body.nfAdmin .nfNav{order:3;flex:0 0 100%;justify-content:flex-start;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x proximity;touch-action:pan-x;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:40px}
+ .nfNav>button,#nfHeader .adminTabs button{scroll-snap-align:start;flex:none}
+ .nfNav>.adminTabs{margin-left:0;overflow:visible}
+ .nfNav>button{min-width:78px;font-size:12.5px;padding:6px 8px}
+ #menuScreen .tabs,.chemFilters{display:flex;flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px}
+ #menuScreen .tabs::-webkit-scrollbar,.chemFilters::-webkit-scrollbar{display:none}
+ #menuScreen .tab,.chemFilter{flex:none}
+}
+
+/* ---------- laboratory bookings with date and time ---------- */
+.nfReq{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 2px;border-bottom:1px solid var(--nf-line)}
+.nfReq:last-of-type{border-bottom:0}
+.nfReqMain{min-width:0}
+.nfReqMain b{display:block;font-size:16px;color:var(--nf-ink)}
+.nfReqWhen{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:#4a5670;margin-top:4px}
+.nfReqSub{font-size:13px;color:#6b7690;margin-top:2px}
 </style>
 
 </head><body>
@@ -556,7 +598,7 @@ body.nfAdmin #nfWho{display:none}
 <h1>TEP Science Laboratory<br>Borrow Kiosk</h1>
 <p>Welcome! Before we begin, please tell us who you are.</p>
 <h2>Are you a student?</h2>
-<div class="gateBtns"><button type="button" onclick="chooseRole('student')"><span aria-hidden="true">🎓</span>Yes, I am a Student</button><button type="button" class="gateNo" onclick="chooseRole('no')"><span aria-hidden="true">🪪</span>No, Faculty / Staff</button></div>
+<div class="gateBtns"><button type="button" onclick="chooseRole('student')">Yes</button><button type="button" class="gateNo" onclick="chooseRole('no')">No</button></div>
 <div class="nfGateFoot">Admin portal access /<button type="button" onclick="openAdmin()">🔒 Admin Login</button></div>
 </div></div></section>
 
@@ -1768,8 +1810,10 @@ function nfHeader(){
       if(isTeacherLevel())items.push(['chem','Chemical Inventory',"showScreen('chemicalScreen');renderChemicalInventory()"],['lab','Lab Requests',"showScreen('labRequestScreen')"]);
       if(userRole==='admin')items.push(['admin','Admin Portal','openAdmin()']);
     }
-    nav.innerHTML=items.map(([k,l,js])=>`<button type="button" class="${k===cur?'on':''}"${k===cur?' aria-current="page"':''} onclick="${js}">${l}</button>`).join('');
+    nav.innerHTML=items.map(([k,l,js])=>`<button type="button" data-nav="${k}" class="${k===cur?'on':''}"${k===cur?' aria-current="page"':''} onclick="${js}"><i class="nfIco" aria-hidden="true"></i><span>${l}</span></button>`).join('');
   }
+  const act=nav.querySelector('button.on,.adminTabs button[data-tab]:not(.secondary)');
+  if(act&&nav.scrollWidth>nav.clientWidth){const dx=act.getBoundingClientRect().left-nav.getBoundingClientRect().left;nav.scrollLeft=Math.max(0,nav.scrollLeft+dx-12)}else nav.scrollLeft=0;
   const P={student:['🎓','Student Portal','Student View'],teacher:['👩‍🏫','Faculty Portal','Teacher View'],admin:['🛡️','Admin Portal','Administrator']}[userRole];
   if(P)who.innerHTML=`<div class="nfProfile"><span class="nfAvatar" aria-hidden="true">${P[0]}</span><span class="nfPtxt"><b>${P[1]}</b><span class="nfChip">${P[2]}</span></span><button type="button" class="nfOut" onclick="${userRole==='admin'?'logoutAdmin()':'leaveSession()'}">${userRole==='admin'?'Log out':'Switch user'}</button></div>`;
   else who.innerHTML=id==='adminScreen'?'':'<button type="button" class="nfAdminBtn" onclick="openAdmin()">🔒 Admin Login</button>';
@@ -1806,7 +1850,7 @@ function nfHome(){
   }else{
     $('homeChoices').style.padding='';
     const list=(labPublic||[]).slice(0,5);
-    $('nfNotes').innerHTML='<h3>Laboratory Requests</h3>'+(list.length?list.map(r=>`<div class="reqRow"><span class="reqName">${esc(r.teacher)}</span>${pill(r.status)}</div>`).join(''):'<p class="muted">No laboratory requests yet.</p>')+'<button type="button" class="nfTile" style="margin-top:14px;padding:12px 16px;font-size:16px;width:100%" onclick="showScreen(\'labRequestScreen\')">Open Lab Requests<span class="c" aria-hidden="true">›</span></button>';
+    $('nfNotes').innerHTML='<h3>Laboratory Bookings</h3>'+(list.length?list.map(r=>nfReqRow(withDet(r))).join(''):'<p class="muted">No laboratory requests yet.</p>')+'<button type="button" class="nfTile" style="margin-top:14px;padding:12px 16px;font-size:16px;width:100%" onclick="showScreen(\'labRequestScreen\')">Open Lab Requests<span class="c" aria-hidden="true">›</span></button>';
   }
 }
 const _rh=renderHome;renderHome=function(){_rh.apply(this,arguments);nfHome()};
@@ -1829,6 +1873,35 @@ const _ani=animateItemToCart;animateItemToCart=function(){
   const s=document.querySelector('.nfSide');
   if(activeId()==='menuScreen'&&s&&getComputedStyle(s).display!=='none'){const c=$('nfSideCard');c.classList.remove('nfFlash');void c.offsetWidth;c.classList.add('nfFlash');return}
   return _ani.apply(this,arguments)};
+
+/* ---------- laboratory bookings: name + date + time + room + status ---------- */
+const DKEY='tep_labreq_details';
+const det=()=>{const m=safeRead(DKEY,{});return m&&typeof m==='object'?m:{}};
+function withDet(r){const d=det()[r.id];if(!d)return r;return Object.assign({},r,{date:r.date||d.date,from:r.from||d.from,to:r.to||d.to,room:r.room||d.room,subject:r.subject||d.subject})}
+function nfReqRow(r){
+  const when=[];
+  if(r.date)when.push('📅 '+esc(fmtDate(r.date)));
+  if(r.from||r.to)when.push('🕒 '+esc(fmtTime(r.from,r.to)));
+  if(r.room)when.push('📍 '+esc(r.room));
+  return `<div class="nfReq"><div class="nfReqMain"><b>👩‍🏫 ${esc(r.teacher)}</b>${when.length?`<span class="nfReqWhen">${when.map(w=>`<span>${w}</span>`).join('')}</span>`:''}${r.subject?`<div class="nfReqSub">${esc(r.subject)}</div>`:''}</div>${pill(r.status)}</div>`;
+}
+window.nfReqRow=nfReqRow;window.withDet=withDet;
+renderLabRequestPublic=function(){
+  const el=$('labReqPublicList');if(!el)return;
+  const d=$('labDate');if(d&&!d.min)d.min=new Date().toISOString().slice(0,10);
+  el.innerHTML=labPublic.length?labPublic.slice(0,40).map(r=>nfReqRow(withDet(r))).join(''):'<p class="muted">No laboratory bookings yet.</p>';
+};
+const lp=$('labReqPublicList');
+if(lp){const p=lp.parentElement;const h2=p.querySelector('h2'),hint=p.querySelector('.hint');if(h2)h2.textContent='Laboratory bookings';if(hint)hint.textContent='Teachers who booked the laboratory, with the date, time and status of each request.'}
+const _slr=submitLabRequest;submitLabRequest=async function(){
+  const v=id=>(($(id)||{}).value||'').trim();
+  const snap={date:v('labDate'),from:v('labTimeFrom'),to:v('labTimeTo'),room:v('labRoom'),subject:v('labSubject')};
+  const before=new Set(labPublic.map(x=>x.id));
+  const r=await _slr.apply(this,arguments);
+  const nw=labPublic.find(x=>!before.has(x.id));
+  if(nw){const m=det();m[nw.id]=snap;safeWrite(DKEY,m);renderLabRequestPublic()}
+  return r;
+};
 
 /* ---------- start ---------- */
 adminBadges();renderCart();renderTopMenu();
