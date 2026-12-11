@@ -313,7 +313,238 @@ body.onGate .topin>button,body.onGate .topMenuWrap{display:none}
 .syncBtns{display:flex;flex-wrap:wrap;gap:8px}
 .drvLink{display:inline-flex;align-items:center;padding:8px 12px;border-radius:12px;background:#e8efff;color:var(--blue);font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ===================== NEW FACE (layout from the 8 reference screens) ===================== */
+:root{--nf-navy:#14306b;--nf-blue:#1f4fc4;--nf-blue2:#2563eb;--nf-sky:#3b82f6;--nf-gold:#f3c45a;--nf-ink:#16223a;--nf-mut:#5b6782;--nf-line:#dfe6f2;--nf-bg:#f3f6fb;--nf-gut:max(16px,calc((100vw - 1240px)/2));
+--nf-net:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360'%3E%3Cg stroke='%23fff' stroke-opacity='.22' fill='none' stroke-width='1.2'%3E%3Cpath d='M60 300L170 230L300 260L380 150L520 120L600 40M170 230L230 110L380 150L470 250L600 210M230 110L330 40L520 120M300 260L470 250M60 300L120 170L230 110M520 120L600 210'/%3E%3Cpath d='M420 300l30-17v-35l-30-17-30 17v35zM560 330l26-15v-30l-26-15-26 15v30z'/%3E%3C/g%3E%3Cg fill='%23fff' fill-opacity='.35'%3E%3Ccircle cx='60' cy='300' r='4'/%3E%3Ccircle cx='170' cy='230' r='5'/%3E%3Ccircle cx='300' cy='260' r='4'/%3E%3Ccircle cx='380' cy='150' r='6'/%3E%3Ccircle cx='520' cy='120' r='5'/%3E%3Ccircle cx='600' cy='40' r='4'/%3E%3Ccircle cx='230' cy='110' r='5'/%3E%3Ccircle cx='470' cy='250' r='5'/%3E%3Ccircle cx='600' cy='210' r='4'/%3E%3Ccircle cx='330' cy='40' r='4'/%3E%3Ccircle cx='120' cy='170' r='3'/%3E%3C/g%3E%3C/svg%3E")}
+html body,html body *,html body button,html body input,html body select,html body textarea{font-family:Roboto,"Segoe UI",Arial,Helvetica,sans-serif!important}
+html body{background:var(--nf-bg);color:var(--nf-ink)}
+body::before,body::after{display:none}
+.school-masthead,header.top{display:none!important}
+main.wrap{margin:0!important;padding:0 0 110px!important;max-width:none!important}
+.screen{padding-inline:var(--nf-gut)}
+.screen.active{animation:none}
+
+/* ---------- header ---------- */
+#nfHeader{background:#fff;border-bottom:1px solid var(--nf-line);position:relative;z-index:30}
+.nfHin{display:flex;align-items:center;gap:22px;padding:12px var(--nf-gut);min-height:92px}
+.nfBrand{display:flex;align-items:center;gap:16px;flex:none;cursor:pointer;background:none;border:0;box-shadow:none;padding:0;color:inherit}
+.nfBrand:hover{transform:none!important;box-shadow:none!important;filter:none!important}
+.nfBrand img{height:66px;width:auto;max-width:300px;object-fit:contain;display:block}
+.nfBrand .nfLab{border-left:1px solid var(--nf-line);padding-left:16px;font-weight:900;font-size:19px;line-height:1.15;color:var(--nf-navy);text-align:left;letter-spacing:.2px}
+.nfRight{margin-left:auto;display:flex;align-items:center;gap:22px;min-width:0}
+.nfNav{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nfNav::-webkit-scrollbar{display:none}
+.nfNav>button{background:none;box-shadow:none;border:0;color:#2a3550;font-weight:500;font-size:16px;padding:10px 14px;border-radius:10px;min-height:0;white-space:nowrap}
+.nfNav>button:hover{background:#eef3ff;color:var(--nf-blue);transform:none!important;box-shadow:none!important;filter:none!important}
+.nfNav>button.on{background:#e9f0ff;color:var(--nf-blue);font-weight:700}
+.nfProfile{display:flex;align-items:center;gap:12px;border:1px solid var(--nf-line);border-radius:14px;padding:10px 14px;background:#fff;box-shadow:0 4px 14px rgba(20,48,107,.06);flex:none}
+.nfAvatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:#e8f0ff}
+.nfProfile b{display:block;font-size:15px;color:var(--nf-ink)}
+.nfChip{display:inline-block;margin-top:4px;font-size:12px;padding:2px 9px;border-radius:8px;background:#eef3ff;color:var(--nf-blue);font-weight:500}
+.nfProfile .nfOut{margin-left:6px;background:none;box-shadow:none;color:var(--nf-mut);border:1px solid var(--nf-line);font-size:12px;padding:6px 10px;min-height:0;border-radius:9px}
+.nfProfile .nfOut:hover{color:var(--nf-blue);border-color:var(--nf-blue);transform:none!important}
+.nfAdminBtn{background:#fff!important;color:var(--nf-ink)!important;border:1px solid #cfd8e8!important;box-shadow:none!important;border-radius:10px;padding:10px 18px;font-weight:500;min-height:0}
+.nfAdminBtn:hover{border-color:var(--nf-blue)!important;color:var(--nf-blue)!important;transform:none!important}
+@media(max-width:1100px){.nfHin{flex-wrap:wrap;gap:10px}.nfRight{width:100%;margin-left:0;justify-content:space-between}.nfBrand img{height:54px}}
+@media(max-width:640px){.nfBrand img{height:44px;max-width:190px}.nfBrand .nfLab{font-size:14px;padding-left:10px}.nfProfile{padding:6px 8px}.nfProfile .nfPtxt{display:none}.nfNav>button{font-size:14px;padding:8px 10px}}
+
+/* admin icon tabs living in the header */
+#nfHeader .adminTabs{position:static!important;display:flex;gap:2px;background:none!important;backdrop-filter:none!important;padding:0!important;margin:0!important;border-radius:0;overflow-x:auto;scrollbar-width:none}
+#nfHeader .adminTabs button[data-tab]{background:none!important;box-shadow:none!important;color:#3a4660!important;border:0;border-bottom:3px solid transparent;border-radius:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 12px;font-size:14px;font-weight:500;min-height:0;position:relative;white-space:nowrap;overflow:visible}
+#nfHeader .adminTabs button[data-tab]:not(.secondary){color:var(--nf-blue)!important;border-bottom-color:var(--nf-blue);background:#f2f6ff!important}
+#nfHeader .adminTabs button:hover{transform:none!important;filter:none!important}
+#nfHeader .adminTabs .redDot{position:absolute;top:2px;right:8px;margin:0}
+#nfHeader .adminTabs .danger{align-self:center;margin-left:10px;border-radius:10px;padding:10px 16px;min-height:0}
+.nfIco{display:block;width:26px;height:26px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+[data-tab=dashboard] .nfIco{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linejoin='round'%3E%3Cpath d='M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z'/%3E%3C/svg%3E")}
+[data-tab=inventory] .nfIco{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='5' rx='1'/%3E%3Cpath d='M5 9v11h14V9M10 13h4'/%3E%3C/svg%3E")}
+[data-tab=chemicals] .nfIco{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linejoin='round'%3E%3Cpath d='M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7.5 15h9'/%3E%3C/svg%3E")}
+[data-tab=records] .nfIco{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='9' cy='8' r='3.5'/%3E%3Cpath d='M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6'/%3E%3C/svg%3E")}
+[data-tab=labreq] .nfIco{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4M8 15l2.5 2.5L16 13'/%3E%3C/svg%3E")}
+[data-tab=report] .nfIco{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3v18h18M7 15l4-5 3 3 5-7'/%3E%3C/svg%3E")}
+[data-tab=photos] .nfIco{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Ccircle cx='9' cy='10' r='2'/%3E%3Cpath d='M3 17l5-4 4 3 3-2 6 4'/%3E%3C/svg%3E")}
+[data-tab=settings] .nfIco{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1'/%3E%3C/svg%3E")}
+
+/* ---------- blue bands (page heroes) ---------- */
+.nfBand,.screen>.hero,#chemicalScreen>.chemLocatorHead{margin:0 calc(-1*var(--nf-gut)) 28px!important;padding:40px var(--nf-gut)!important;background:var(--nf-net) right -40px center/auto 125% no-repeat,linear-gradient(115deg,#173a8f 0%,#1f4fc4 55%,#2b6ce6 100%)!important;color:#fff;border-radius:0!important}
+.screen>.hero,#chemicalScreen>.chemLocatorHead{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.screen>.hero h1,.chemLocatorHead h1,.nfBand h1{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important;font-weight:900!important;font-size:clamp(26px,3.4vw,44px)!important;line-height:1.12;margin:0 0 6px!important}
+.screen>.hero .muted,.chemLocatorHead p,.chemLocatorHead .chemEyebrow{color:#dbe6ff!important}
+.screen>.hero>button,.chemLocatorHead>button,.nfBand .nfGhost{background:transparent!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.7)!important;box-shadow:none!important;border-radius:12px}
+.screen>.hero>button:hover,.chemLocatorHead>button:hover{background:rgba(255,255,255,.12)!important;transform:none!important}
+.nfKick{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.6px;color:#bcd2ff;margin-bottom:8px}
+.nfPill{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.5px;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);padding:7px 16px;border-radius:999px;margin-bottom:16px}
+.nfBand p{color:#dde7ff;font-size:clamp(16px,1.6vw,20px);margin:0;max-width:760px}
+
+/* ---------- step bar ---------- */
+#stepBar{position:static!important;background:#eef3fb!important;backdrop-filter:none!important;border-bottom:1px solid var(--nf-line);padding:14px var(--nf-gut)!important;justify-content:space-between!important}
+#stepBar .stp{flex:1;font-size:16px;font-weight:500;color:#6b7690}
+#stepBar .stp:last-child{flex:none}
+#stepBar .stp i{width:34px;height:34px;font-size:15px;background:#dfe6f2;color:#5b6782}
+#stepBar .stp+.stp::before{display:none}
+#stepBar .stp:not(:last-child)::after{content:"";flex:1;height:2px;background:#cfd8e8;margin:0 14px}
+#stepBar .stp.done::after{background:#16834a}
+#stepBar .stp.cur{color:var(--nf-ink);font-weight:700}
+#stepBar .stp.cur i{background:var(--nf-blue2);color:#fff;box-shadow:none}
+@media(max-width:700px){#stepBar .stp{font-size:13px}#stepBar .stp:not(:last-child)::after{margin:0 6px}}
+
+/* ---------- gate + teacher login ---------- */
+body.onGate{background:linear-gradient(115deg,#173a8f 0%,#1f4fc4 55%,#2b6ce6 100%)!important}
+body.onGate #bgFx{filter:brightness(0) invert(1);opacity:.9}
+body.onGate #bgDeco{filter:brightness(0) invert(1);opacity:.55}
+body.onGate main.wrap{padding-bottom:0!important}
+#gateScreen,#teacherLoginScreen{padding:0}
+#gateScreen .gateWrap,#teacherLoginScreen .gateWrap{min-height:calc(100vh - 92px - 96px);padding:56px 16px}
+.gateCard{max-width:780px!important;border:0!important;border-radius:22px!important;padding:52px clamp(22px,6vw,64px) 40px!important;box-shadow:0 30px 70px rgba(6,20,60,.35)!important}
+.gateCard .portalEyebrow{background:#e6eeff!important;border:0!important;color:var(--nf-blue);font-size:clamp(13px,1.6vw,17px)!important;font-weight:700;letter-spacing:.6px;padding:10px 24px!important;margin-bottom:22px}
+.gateCard h1{color:var(--nf-navy)!important;font-weight:900;font-size:clamp(30px,4.6vw,52px)!important;line-height:1.12;margin-bottom:14px!important}
+.gateCard p{font-size:clamp(16px,2vw,20px);color:#4a5670}
+.gateCard h2{font-size:clamp(22px,2.6vw,30px)!important;color:var(--nf-ink)!important;margin:30px 0 18px!important;font-weight:900}
+.gateBtns{gap:24px!important;margin-bottom:28px!important}
+.gateBtns button{flex-direction:row!important;min-height:84px!important;font-size:clamp(18px,2.2vw,24px)!important;font-weight:700;border-radius:12px!important;gap:12px!important}
+.gateBtns button:first-child{background:linear-gradient(135deg,#2f6df0,#1f4fc4)!important;box-shadow:0 14px 30px rgba(31,79,196,.35)!important}
+.gateBtns .gateNo{background:#fff!important;color:var(--nf-navy)!important;border:2px solid #d5deec!important;box-shadow:none!important}
+.nfGateFoot{border-top:1px solid var(--nf-line);padding-top:22px;color:#6b7690;font-size:16px}
+.nfGateFoot button{background:none!important;box-shadow:none!important;color:var(--nf-blue2)!important;padding:0 0 0 4px;min-height:0;font-size:16px;font-weight:500}
+.nfGateFoot button:hover{text-decoration:underline;transform:none!important}
+.nfPw{position:relative;text-align:left;margin-top:26px}
+.nfPw label{display:block;font-size:17px;color:var(--nf-ink);margin-bottom:10px}
+.nfPw .nfLock{position:absolute;left:18px;bottom:17px;font-size:20px;opacity:.55;pointer-events:none}
+.gateCard .nfPw input[type=password],.gateCard .nfPw input[type=text]{width:100%;text-align:left!important;font-size:19px!important;min-height:66px!important;padding:0 58px 0 54px!important;border:1.5px solid #c9d6ee!important;border-radius:12px!important}
+.nfEye{position:absolute;right:8px;bottom:9px;width:48px;height:48px;min-height:0;padding:0;background:none!important;box-shadow:none!important;color:#55627d!important;font-size:20px}
+.nfEye:hover{transform:none!important}
+#teacherLoginScreen .gateCard .row{display:grid!important;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px!important}
+#teacherLoginScreen .gateCard .row button{min-height:70px;font-size:20px;font-weight:700;border-radius:12px}
+#teacherLoginScreen .gateCard .row .secondary{background:#f6f8fc!important;border:1.5px solid #d5deec!important;color:var(--nf-ink)!important}
+.nfForgot{margin-top:28px;color:#6b7690;font-size:16px}
+@media(max-width:600px){#teacherLoginScreen .gateCard .row{grid-template-columns:1fr;gap:12px}.gateBtns{gap:12px!important}}
+
+/* ---------- home (student / teacher) ---------- */
+#portalScreen{padding:0}
+#portalScreen .nfBand{margin:0 0 32px!important;padding:52px var(--nf-gut) 56px!important}
+.nfCta{margin:26px 0 0}
+.nfCta button{background:#fff!important;color:var(--nf-blue)!important;font-weight:700;font-size:19px;padding:16px 34px;border-radius:12px;box-shadow:0 10px 26px rgba(6,20,60,.25)!important}
+.nfStats{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.nfStats>span{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:9px 14px;border-radius:9px}
+.nfStats b{font-weight:700}
+#nfBody{display:grid;gap:26px;padding:0 var(--nf-gut);grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-areas:"choices photo" "tiles notes";align-items:start}
+#nfBody.teacher{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"choices choices choices" "photo photo notes"}
+#homeChoices{grid-area:choices;margin:0!important;padding:0!important;max-width:none!important;width:auto!important}
+#nfTiles{grid-area:tiles}#nfPhoto{grid-area:photo}#nfNotes{grid-area:notes}
+#nfBody.teacher #nfTiles{display:none}
+@media(max-width:900px){#nfBody,#nfBody.teacher{grid-template-columns:1fr;grid-template-areas:"choices" "tiles" "photo" "notes"}}
+.nfCard{background:#fff;border:1px solid var(--nf-line);border-radius:16px;box-shadow:0 8px 24px rgba(20,48,107,.06);padding:22px}
+.nfCard h3{margin:0 0 14px;font-size:22px;font-weight:700;color:var(--nf-ink)}
+.nfCap{text-align:center;color:#5b6782;font-size:15px;margin:12px 0 0}
+#nfPhoto .slideTitle{display:none}
+#nfPhoto .slideshow{margin:0!important;max-width:none!important;aspect-ratio:16/10;border-radius:12px;box-shadow:none}
+#nfBody.teacher #nfPhoto .slideshow{aspect-ratio:16/5}
+.nfBig{display:flex;gap:28px;align-items:flex-start;padding:30px}
+.nfBigIco{flex:none;width:120px;height:120px;border-radius:50%;display:grid;place-items:center;font-size:62px;background:#e9f0ff}
+.nfBig h2{margin:0 0 10px;font-size:clamp(24px,2.6vw,34px);font-weight:700;color:var(--nf-ink)}
+.nfBig p{margin:0 0 14px;color:#4a5670;font-size:17px;line-height:1.5}
+.nfFlow{list-style:none;display:flex;flex-wrap:wrap;gap:8px 12px;padding:0;margin:0 0 20px;color:#4a5670;font-size:16px;counter-reset:f}
+.nfFlow li{counter-increment:f}
+.nfFlow li::before{content:counter(f) ". "}
+.nfFlow li:not(:last-child)::after{content:"→";margin-left:12px;color:#8a95ad}
+.nfBig button{font-size:18px;font-weight:700;padding:14px 28px;border-radius:10px;background:var(--nf-blue2)!important}
+@media(max-width:600px){.nfBig{flex-direction:column;padding:20px}.nfBigIco{width:80px;height:80px;font-size:40px}}
+#nfTiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:600px){#nfTiles{grid-template-columns:1fr}}
+.nfTile{display:flex;align-items:center;gap:14px;background:#fff!important;color:var(--nf-ink)!important;border:1px solid var(--nf-line)!important;border-radius:12px;padding:22px;font-size:19px;font-weight:500;text-align:left;box-shadow:0 4px 14px rgba(20,48,107,.05)!important;min-height:0}
+.nfTile:hover{border-color:#9bb8ef!important;transform:none!important;filter:none!important}
+.nfTile .e{font-size:28px}.nfTile .c{margin-left:auto;color:#8a95ad;font-size:22px}
+.nfTile small{display:block;font-size:13px;color:#6b7690;font-weight:400;margin-top:2px}
+.nfNotes ul{margin:0;padding-left:18px;color:#3a4660;font-size:15px;line-height:1.7}
+.nfNotes .reqRow{padding:9px 0}
+/* teacher service cards */
+.portalChoices.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:26px!important}
+@media(max-width:900px){.portalChoices.three{grid-template-columns:1fr!important}}
+#homeChoices .portalChoice{background:#fff!important;backdrop-filter:none!important;border:1px solid var(--nf-line)!important;border-radius:16px!important;box-shadow:0 8px 24px rgba(20,48,107,.06)!important;padding:30px!important;min-height:0!important;animation:none!important;transform:none!important;gap:14px}
+#homeChoices .portalChoice::before,#homeChoices .portalChoice::after{display:none}
+#homeChoices .portalIcon{width:76px;height:76px;border-radius:50%;background:#e6efff!important;box-shadow:none;animation:none;font-size:36px}
+#homeChoices .portalChoiceTitle{font-size:clamp(22px,2.2vw,30px);font-weight:700;color:var(--nf-navy)}
+#homeChoices .portalChoiceText{font-size:17px;color:#4a5670;font-weight:400}
+#homeChoices .portalAction{display:inline-block;background:var(--nf-blue2);color:#fff;font-size:17px;font-weight:700;padding:13px 22px;border-radius:9px;margin-top:8px}
+#homeChoices .portalChoice:hover .portalAction{transform:none;background:var(--nf-blue)}
+
+/* ---------- borrowing kiosk ---------- */
+.nfKiosk{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:34px;align-items:start}
+.nfSide{position:sticky;top:16px;display:none}
+@media(min-width:1100px){.nfSide{display:block}body.nfMenu #floatingCart{display:none!important}}
+@media(max-width:1099px){.nfKiosk{grid-template-columns:1fr}}
+#menuScreen .searchbar{display:flex;gap:12px;margin:0 0 18px}
+#menuScreen .searchbar input{flex:1;min-height:58px;border-radius:12px!important;font-size:17px;padding-left:20px}
+#menuScreen .searchbar button{min-height:58px;padding:0 26px;border-radius:12px;font-size:17px}
+#menuScreen .tabs{gap:12px;margin-bottom:22px}
+#menuScreen .tab{font-size:17px;padding:11px 20px;background:#fff;border:1.5px solid #d5deec;color:var(--nf-ink)}
+#menuScreen .tab.active{background:var(--nf-blue2)!important;color:#fff;border-color:var(--nf-blue2);box-shadow:none}
+#productGrid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))!important;gap:22px!important}
+#productGrid .product{background:#fff!important;backdrop-filter:none!important;border:1px solid var(--nf-line)!important;border-radius:14px!important;box-shadow:0 6px 18px rgba(20,48,107,.06)!important;animation:none!important;transform:none!important;padding:22px!important;text-align:left;align-items:flex-start}
+#productGrid .product::before,#productGrid .product::after{display:none}
+#productGrid .prodicon{width:66px!important;height:66px!important;border-radius:12px!important;background:#eef3ff!important;animation:none!important;font-size:32px;display:grid;place-items:center;margin:0 0 14px}
+#productGrid .product:hover .prodicon{transform:none}
+#productGrid h3{font-size:20px;font-weight:700;margin:0 0 6px}
+#productGrid .stock{background:none!important;padding:0!important;color:#16834a;font-size:16px;font-weight:500;margin-bottom:18px}
+#productGrid .product>button{width:100%;margin-top:auto;min-height:52px;border-radius:10px;font-size:17px;font-weight:700;background:var(--nf-blue2)!important;box-shadow:none!important}
+#productGrid .product>button:disabled{background:#c5cfe0!important}
+.nfSide .nfCard{padding:0;overflow:hidden}
+.nfSideHead{padding:24px 26px 16px;border-bottom:1px solid var(--nf-line)}
+.nfSideHead h3{margin:0;font-size:24px;display:flex;align-items:center;gap:10px}
+.nfSideHead small{color:#5b6782;font-size:15px}
+.nfLine{display:flex;align-items:center;gap:10px;padding:15px 26px;border-bottom:1px solid var(--nf-line);font-size:17px}
+.nfLine .n{flex:1;min-width:0}
+.nfLine .n small{display:block;color:#6b7690;font-size:13px}
+.nfQty{display:flex;align-items:center;border:1px solid #d5deec;border-radius:8px}
+.nfQty button,.nfX{background:none!important;box-shadow:none!important;color:#4a5670!important;min-height:0;padding:6px 10px;font-size:18px;border-radius:8px}
+.nfQty b{min-width:22px;text-align:center}
+.nfX{font-size:16px}
+.nfQty button:hover,.nfX:hover{transform:none!important;color:var(--nf-blue)!important}
+.nfEmpty{padding:22px 26px;color:#6b7690}
+.nfSideFoot{padding:20px 26px 24px}
+.nfSum{background:#f4f7fc;border-radius:10px;padding:14px 18px;font-size:16px;margin-bottom:18px}
+.nfSideFoot>button{width:100%;min-height:58px;font-size:19px;font-weight:700;border-radius:10px;background:var(--nf-blue2)!important}
+.nfSideFoot p{text-align:center;color:#5b6782;font-size:14px;margin:12px 0 0}
+.nfFlash{animation:nfFlash .7s ease}
+@keyframes nfFlash{40%{box-shadow:0 0 0 6px rgba(37,99,235,.25)}}
+
+/* ---------- other pages ---------- */
+.panel{background:#fff!important;backdrop-filter:none!important;border:1px solid var(--nf-line)!important;border-radius:16px!important;box-shadow:0 8px 24px rgba(20,48,107,.06)!important;animation:none!important}
+#adminLogin{max-width:560px;margin:30px auto!important;padding:34px!important}
+.screen>.hero #adminSyncBar{background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.25)!important;color:#fff;margin:0;border-radius:12px}
+.screen>.hero #adminSyncBar .hint{color:#dbe6ff}
+.screen>.hero #adminSyncBar .syncBtns button{background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.4)!important}
+.dashCard{border-radius:14px!important;padding:22px!important;box-shadow:0 10px 24px rgba(20,48,107,.12)!important}
+.dashCard b{font-size:44px!important;font-weight:900}
+.dashCard span{font-size:17px!important}
+.dc1{background:linear-gradient(135deg,#2563eb,#1d4ed8)!important}.dc2{background:linear-gradient(135deg,#ef4444,#dc2626)!important}.dc3{background:linear-gradient(135deg,#fbbf24,#f59e0b)!important;color:#2b1d00!important}.dc4{background:linear-gradient(135deg,#334155,#475569)!important}
+.dashBox{background:#fff!important;border-radius:14px!important;padding:22px!important;box-shadow:0 6px 18px rgba(20,48,107,.05)}
+.dashBox h3{font-size:22px!important}
+.chemStat,.chemTablePanel{background:#fff!important;backdrop-filter:none!important}
+
+/* ---------- footer ---------- */
+#nfFooter{background:#fff;border-top:1px solid var(--nf-line);text-align:center;padding:22px 16px;position:relative;z-index:2}
+#nfFooter b{display:block;font-size:clamp(13px,1.5vw,18px);font-weight:500;color:var(--nf-ink)}
+#nfFooter small{display:block;margin-top:6px;color:#6b7690;font-size:14px}
+@media(prefers-reduced-motion:reduce){.nfFlash{animation:none}}
+.nfStats>span>span{font-size:16px}
+body.nfAdmin .nfRight{flex:1;justify-content:flex-end}
+body.nfAdmin .nfNav{flex:1;justify-content:flex-end}
+body.nfAdmin #nfWho{display:none}
+#nfHeader .adminTabs{flex-wrap:nowrap!important}
+#dashboardTab{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+#dashboardTab>h2{display:none}
+#dashboardTab .dashGrid{gap:22px;margin:0 0 24px}
+#dashboardTab .dashCols{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media(max-width:800px){#dashboardTab .dashCols{grid-template-columns:1fr}}
+#productGrid .stock{margin-bottom:14px!important}
+</style>
+
 </head><body>
+<header id="nfHeader"><div class="nfHin"><button type="button" class="nfBrand" onclick="nfGoHome()" aria-label="TEP Science Laboratory home"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfalNFZ_Zrm9thsr3QG5CstWgEowMmkJhm3Nyl4KEQIw&amp;s=10" alt="St. Mary’s College of Tagum, Inc." referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://3.bp.blogspot.com/-03UlVP6OjlY/Uw9N1LEm4vI/AAAAAAAAAKc/rCdyNaO4BHw/s1600/SMC%2BLOGO%2BINC.jpg'"><span class="nfLab">TEP SCIENCE<br>LABORATORY</span></button><div class="nfRight"><nav class="nfNav" id="nfNav" aria-label="Main"></nav><div id="nfWho"></div></div></div></header>
 <div class="school-masthead">
   <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfalNFZ_Zrm9thsr3QG5CstWgEowMmkJhm3Nyl4KEQIw&amp;s=10" alt="St. Mary’s College of Tagum banner" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://3.bp.blogspot.com/-03UlVP6OjlY/Uw9N1LEm4vI/AAAAAAAAAKc/rCdyNaO4BHw/s1600/SMC%2BLOGO%2BINC.jpg';this.alt='St. Mary’s College of Tagum official seal';">
   <h1>TEP Science Lab Borrowers Web</h1>
@@ -322,20 +553,21 @@ body.onGate .topin>button,body.onGate .topMenuWrap{display:none}
 <main class="wrap">
 <section id="gateScreen" class="screen active"><div class="gateWrap"><div class="gateCard">
 <div class="portalEyebrow">ST. MARY’S COLLEGE OF TAGUM, INC.</div>
-<h1>TEP SCIENCE LABORATORY</h1>
+<h1>TEP Science Laboratory<br>Borrow Kiosk</h1>
 <p>Welcome! Before we begin, please tell us who you are.</p>
 <h2>Are you a student?</h2>
-<div class="gateBtns"><button type="button" onclick="chooseRole('student')">Yes</button><button type="button" class="gateNo" onclick="chooseRole('no')">No</button></div>
-<button type="button" class="outline small" onclick="openAdmin()">🔐 Admin login</button>
+<div class="gateBtns"><button type="button" onclick="chooseRole('student')"><span aria-hidden="true">🎓</span>Yes, I am a Student</button><button type="button" class="gateNo" onclick="chooseRole('no')"><span aria-hidden="true">🪪</span>No, Faculty / Staff</button></div>
+<div class="nfGateFoot">Admin portal access /<button type="button" onclick="openAdmin()">🔒 Admin Login</button></div>
 </div></div></section>
 
 <section id="teacherLoginScreen" class="screen"><div class="gateWrap"><div class="gateCard">
 <div class="portalEyebrow">TEACHERS ONLY</div>
-<h1>Teacher access</h1>
+<h1>Teacher Access</h1>
 <p>Please enter the teachers’ password to continue.</p>
-<input id="teacherPass" type="password" placeholder="Password" autocomplete="off" onkeydown="if(event.key==='Enter')teacherLogin()">
+<div class="nfPw"><label for="teacherPass">Password</label><span class="nfLock" aria-hidden="true">🔒</span><input id="teacherPass" type="password" placeholder="Enter teacher password" autocomplete="off" onkeydown="if(event.key==='Enter')teacherLogin()"><button type="button" class="nfEye" aria-label="Show password" onclick="nfTogglePw(this)">👁</button></div>
 <div class="gateMsg" id="teacherPassMsg" aria-live="polite"></div>
-<div class="row" style="justify-content:center;margin-top:10px"><button type="button" onclick="teacherLogin()">Sign in</button><button type="button" class="secondary" onclick="showScreen('gateScreen')">← Back</button></div>
+<div class="row"><button type="button" onclick="teacherLogin()">Sign in</button><button type="button" class="secondary" onclick="showScreen('gateScreen')">← Back</button></div>
+<div class="nfForgot">Forgot password? Contact the laboratory administrator.</div>
 </div></div></section>
 
 <section id="labRequestScreen" class="screen">
@@ -357,10 +589,13 @@ body.onGate .topin>button,body.onGate .topMenuWrap{display:none}
 </div></section>
 
 <section id="portalScreen" class="screen">
-<div class="portalWelcome"><div class="portalEyebrow">ST. MARY’S COLLEGE OF TAGUM, INC.</div><h1 id="portalTitle">TEP SCIENCE LABORATORY</h1><p id="portalSub"></p></div>
+<div class="nfBand"><div class="nfPill">ST. MARY’S COLLEGE OF TAGUM, INC.</div><h1 id="portalTitle">TEP Science Laboratory</h1><p id="portalSub"></p><div class="nfCta" id="nfCta"></div><div class="nfStats" id="nfStats"></div></div>
+<div id="nfBody">
 <div class="portalChoices" id="homeChoices"></div>
-<div id="labSlideshowWrap"></div>
-<div class="portalFooter">TEP SCIENCE LABORATORIES · LABORATORY SERVICES</div>
+<div class="nfCard" id="nfPhoto"><h3>Inside the Laboratory</h3><div id="labSlideshowWrap"></div><p class="nfCap">TEP Science Laboratories • Student Hands-On Learning</p></div>
+<div id="nfTiles"></div>
+<div class="nfCard nfNotes" id="nfNotes"></div>
+</div>
 </section>
 <section id="menuScreen" class="screen"><div class="searchbar"><input id="itemSearch" type="search" placeholder="Search laboratory apparatus or equipment..." aria-label="Search laboratory items" onkeydown="if(event.key==='Enter')searchInventory()"><button onclick="searchInventory()">Search</button><button class="secondary" onclick="clearItemSearch()">Clear</button></div><div style="margin:0 0 12px"><button class="outline small" onclick="showScreen('chemicalScreen');renderChemicalInventory()">🧪 Need chemicals? Add them to this order →</button></div><div class="searchhint" id="searchHint">Search by item name, then tap Add item to include it in your order.</div><div class="tabs" id="categoryTabs"></div><div class="grid" id="productGrid"></div><div class="notice" id="emptyInventory">Starting inventory loaded from CENTRAL SUPPLY INVENTORY 2025–2026. Defective, spoiled, disposed, cleaning, computer, furniture and office items are excluded.</div></section>
 <section id="chemicalScreen" class="screen">
@@ -378,6 +613,7 @@ body.onGate .topin>button,body.onGate .topMenuWrap{display:none}
 <section id="borrowScreen" class="screen"><div class="hero"><div><h1>Borrower's form · TEPlab-FO-001</h1><div class="muted">Complete the required details, then press Done to save a copy to Google Drive.</div></div><button class="secondary" onclick="showScreen('receiptScreen')">← Back to receipt</button></div><div class="notice">The form below follows your uploaded one-page borrower form. Ordered items are pre-filled. Scroll horizontally on a phone to view the full page.</div><div class="formscroll"><div class="paper" id="paper"></div></div><div class="panel"><div class="row" style="margin-top:14px;align-items:center"><button id="doneBorrowerBtn" onclick="saveBorrowerForm()">✓ Done</button><button id="downloadBorrowerPdfBtn" class="secondary" onclick="downloadBorrowerPDF()">⬇ Download PDF</button></div><div id="borrowSaveStatus" class="hint" style="margin-top:8px" aria-live="polite"></div></div></section>
 <section id="adminScreen" class="screen"><div class="hero"><div><h1>Administrator</h1><div class="muted">Manage inventory, receipts and kiosk settings.</div></div><button class="secondary" onclick="showScreen('menuScreen')">← Kiosk</button></div><div id="adminLogin" class="panel"><h2>Admin login</h2><div class="fieldgrid"><div class="field"><label>USERNAME</label><input id="loginUser" autocomplete="off"></div><div class="field"><label>PASSWORD</label><input id="loginPass" type="password" autocomplete="current-password"></div></div><button style="margin-top:12px" onclick="loginAdmin()">Sign in</button></div><div id="adminArea" class="hidden"><div class="adminTabs"><button class="small" onclick="adminTab('inventory')">Inventory</button><button class="small secondary" onclick="adminTab('chemicals')">🧪 Chemicals</button><button class="small secondary" onclick="adminTab('records')">Receipts & borrowers</button><button class="small secondary" onclick="adminTab('settings')">Settings</button><button class="small danger" onclick="logoutAdmin()">Log out</button></div><div id="inventoryTab" class="panel"><div class="row between"><h2>Inventory</h2><button onclick="editItem()">＋ Add item</button></div><div class="fieldgrid"><div class="field"><label>SEARCH INVENTORY</label><input id="inventorySearch" oninput="renderInventoryAdmin()" placeholder="Search by item name"></div><div class="field"><label>IMPORT INVENTORY (CSV)</label><input type="file" accept=".csv,text/csv" onchange="importCSV(event)"></div></div><div id="itemEditor" class="panel hidden"><h3 id="itemEditorTitle">Add inventory item</h3><div class="fieldgrid"><div class="field"><label>ITEM NAME</label><input id="itemName"></div><div class="field"><label>CATEGORY</label><select id="itemCategory"></select></div><div class="field"><label>ICON</label><select id="itemIcon"></select></div><div class="field"><label>ITEMS LEFT IN INVENTORY</label><input id="itemStock" type="number" min="0" step="1"></div><div class="field full"><label>OPTIONAL ITEM PHOTO</label><input id="itemPhoto" type="file" accept="image/*" onchange="loadItemPhoto(event)"><img id="itemPhotoPreview" class="photoPreview hidden" alt="Item photo"></div></div><div class="row" style="margin-top:12px"><button onclick="saveItemEditor()">Save item</button><button class="secondary" onclick="closeItemEditor()">Cancel</button></div></div><div class="hint">CSV columns: name, category, stock, icon. Categories: Lab Apparatus.</div><div class="row" style="margin:12px 0"><button class="outline" onclick="saveChemicalCSVToDrive()">☁ Save chemical CSV to Google Drive</button><span class="hint" id="chemicalSaveStatus">Admin only. This uploads the current sample list.</span></div><div class="tablewrap"><table><thead><tr><th>Item</th><th>Category</th><th>Left in inventory</th><th>Actions</th></tr></thead><tbody id="inventoryRows"></tbody></table></div></div><div id="chemicalsTab" class="panel hidden"><div class="row between"><h2>🧪 Chemical Inventory Management</h2><button onclick="editChemical()">＋ Add chemical</button></div><p class="hint">Add, edit, or remove chemicals and assign the cabinet where each one is stored. The public Chemical Locator displays this location. Changes are saved in this browser. Use the CSV button to send a backup to Google Drive.</p><div id="chemicalEditor" class="panel hidden"><h3 id="chemicalEditorTitle">Add chemical</h3><div class="fieldgrid"><div class="field"><label>CHEMICAL NAME</label><input id="chemicalName" placeholder="e.g. Sodium Chloride"></div><div class="field"><label>CATEGORY / TYPE</label><input id="chemicalCategory" placeholder="e.g. Salt, Acid, Base"></div><div class="field"><label>AVAILABLE QUANTITY</label><input id="chemicalQuantity" placeholder="e.g. 500 g, 1 L"></div><div class="field"><label>CABINET / STORAGE LOCATION</label><input id="chemicalLocation" placeholder="e.g. Cabinet A, Chemistry Lab"></div><div class="field full"><label>REMARKS (OPTIONAL)</label><textarea id="chemicalRemarks" rows="2" placeholder="Optional notes"></textarea></div></div><div class="row" style="margin-top:12px"><button onclick="saveChemicalEditor()">Save chemical</button><button class="secondary" onclick="closeChemicalEditor()">Cancel</button></div></div><div class="row" style="margin:12px 0"><div class="field" style="flex:1;min-width:220px"><label>SEARCH CHEMICALS</label><input id="adminChemicalSearch" oninput="renderChemicalAdmin()" placeholder="Search chemical name or location"></div><button class="outline" onclick="saveChemicalCSVToDrive()">☁ Save chemical CSV to Google Drive</button></div><div class="tablewrap"><table><thead><tr><th>Chemical</th><th>Category</th><th>Available</th><th>Location</th><th>Actions</th></tr></thead><tbody id="chemicalAdminRows"></tbody></table></div><div class="hint" id="chemicalAdminCount"></div></div><div id="recordsTab" class="panel hidden"><h2>Receipts & borrowers</h2><div id="recordsList"></div></div><div id="settingsTab" class="panel hidden"><h2>Settings</h2><div class="fieldgrid"><div class="field"><label>ADMIN USERNAME</label><input id="setUser"></div><div class="field"><label>NEW ADMIN PASSWORD</label><input id="setPass" type="password"></div></div><button style="margin-top:12px" onclick="saveSettings()">Save settings</button><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h3>Erase everything</h3><p class="hint">Deletes all receipts, borrower forms and current inventory, then restores the starter inventory (empty until your official inventory is imported).</p><button class="danger" onclick="eraseEverything()">Erase everything</button></div></div></section>
 </main>
+<footer id="nfFooter"><b>ST. MARY’S COLLEGE OF TAGUM, INC. • TEP Science Laboratories • Laboratory Services • Tagum City, Philippines</b><small id="nfFootSub">Borrowing Kiosk Terminal • For assistance, visit the Laboratory Counter • Copyright © St. Mary’s College of Tagum, Inc.</small></footer>
 <div class="floating" id="floatingCart">
 <button class="cartLauncher" id="cartLauncher" type="button" onclick="toggleCartPanel()" aria-expanded="false" aria-controls="cartPanel">
 <span class="cartLogo">🛒</span><span class="cartLauncherText"><strong>Your order</strong><small id="cartCount">0 items · Tap to view</small></span><span class="cartBadge" id="cartBadge">0</span>
@@ -1491,4 +1727,113 @@ renderTopMenu();adminBadges();restoreSession();
 initDrivePhotos();setTimeout(refreshChemicals,600);setTimeout(refreshInventory,900);
 
 </script>
+<script>
+/* ===================== NEW FACE: header, home, kiosk sidebar, admin tabs (logic untouched) ===================== */
+(function(){try{
+/* Edit these two lines if the laboratory hours or reminders change */
+const LAB_HOURS='7:30 AM – 5:00 PM';
+const REMINDERS=['Return borrowed items before 4:30 PM.','Wear your lab gown and hairnet inside the laboratory.'];
+const CAT_ICON={'Lab Apparatus':'⚗️','Lab Equipment':'🔬','Physics Apparatus':'🧲','Consumables':'📦'};
+const $=id=>document.getElementById(id);
+const activeId=()=>{const a=document.querySelector('.screen.active');return a?a.id:''};
+
+window.nfGoHome=function(){showScreen(userRole?'portalScreen':'gateScreen')};
+window.nfTogglePw=function(b){const i=$('teacherPass'),show=i.type==='password';i.type=show?'text':'password';b.setAttribute('aria-label',show?'Hide password':'Show password');b.textContent=show?'🙈':'👁'};
+window.nfOpenCat=function(c){searchQuery='';const s=$('itemSearch');if(s)s.value='';activeCategory=c;showScreen('menuScreen')};
+
+/* ---------- page bands ---------- */
+const ah=document.querySelector('#adminScreen>.hero');
+if(ah){const h1=ah.querySelector('h1');h1.textContent='Administrator Dashboard';h1.insertAdjacentHTML('beforebegin','<div class="nfKick">TEP SCIENCE LAB — ADMINISTRATOR</div>')}
+const ms=$('menuScreen'),kmain=document.createElement('div'),kgrid=document.createElement('div'),kside=document.createElement('aside');
+[...ms.children].forEach(c=>kmain.appendChild(c));
+kgrid.className='nfKiosk';kside.className='nfSide';kside.innerHTML='<div class="nfCard" id="nfSideCard"></div>';
+kgrid.append(kmain,kside);
+ms.insertAdjacentHTML('afterbegin','<div class="nfBand"><div class="nfKick">TEP SCIENCE LAB — BORROW KIOSK</div><h1>Step 1: Choose Items to Borrow</h1><p>Browse laboratory apparatus, check inventory, and add items to your borrow list.</p></div>');
+ms.appendChild(kgrid);
+const si=$('itemSearch');if(si)si.placeholder='Search laboratory apparatus, glassware, tools…';
+
+/* ---------- header ---------- */
+const NAV_FOR={portalScreen:'home',menuScreen:'kiosk',reviewScreen:'kiosk',receiptScreen:'kiosk',borrowScreen:'kiosk',chemicalScreen:'chem',labRequestScreen:'lab',adminScreen:'admin'};
+const tabsEl=document.querySelector('.adminTabs'),tabsHome=tabsEl.parentElement;
+function nfHeader(){
+  const id=activeId(),onAdmin=id==='adminScreen'&&adminOK,nav=$('nfNav'),who=$('nfWho');
+  document.body.classList.toggle('nfMenu',id==='menuScreen');document.body.classList.toggle('nfAdmin',onAdmin);
+  const tp=$('teacherPass');if(tp&&id!=='teacherLoginScreen')tp.type='password';
+  if(onAdmin){if(tabsEl.parentElement!==nav){nav.innerHTML='';nav.appendChild(tabsEl)}}
+  else{
+    if(tabsEl.parentElement!==tabsHome)tabsHome.insertBefore(tabsEl,tabsHome.firstChild);
+    const cur=NAV_FOR[id]||'',items=[];
+    if(userRole){
+      items.push(['home','Home',"showScreen('portalScreen')"],['kiosk','Borrowing Kiosk',"showScreen('menuScreen')"]);
+      if(isTeacherLevel())items.push(['chem','Chemical Inventory',"showScreen('chemicalScreen');renderChemicalInventory()"],['lab','Lab Requests',"showScreen('labRequestScreen')"]);
+      if(userRole==='admin')items.push(['admin','Admin Portal','openAdmin()']);
+    }
+    nav.innerHTML=items.map(([k,l,js])=>`<button type="button" class="${k===cur?'on':''}"${k===cur?' aria-current="page"':''} onclick="${js}">${l}</button>`).join('');
+  }
+  const P={student:['🎓','Student Portal','Student View'],teacher:['👩‍🏫','Faculty Portal','Teacher View'],admin:['🛡️','Admin Portal','Administrator']}[userRole];
+  if(P)who.innerHTML=`<div class="nfProfile"><span class="nfAvatar" aria-hidden="true">${P[0]}</span><span class="nfPtxt"><b>${P[1]}</b><span class="nfChip">${P[2]}</span></span><button type="button" class="nfOut" onclick="${userRole==='admin'?'logoutAdmin()':'leaveSession()'}">${userRole==='admin'?'Log out':'Switch user'}</button></div>`;
+  else who.innerHTML=id==='adminScreen'?'':'<button type="button" class="nfAdminBtn" onclick="openAdmin()">🔒 Admin Login</button>';
+  const sb=$('adminSyncBar');if(sb&&ah){if(sb.parentElement!==ah)ah.appendChild(sb);sb.style.display=adminOK?'':'none'}
+  $('nfFootSub').textContent=(id==='adminScreen'&&adminOK?'Borrowing Kiosk & Admin Dashboard':isTeacherLevel()?'Borrowing Kiosk & Faculty Portal • For assistance, visit the Laboratory Counter':'Borrowing Kiosk Terminal • For assistance, visit the Laboratory Counter')+' • Copyright © St. Mary’s College of Tagum, Inc.';
+}
+const _rtm=renderTopMenu;renderTopMenu=function(){_rtm.apply(this,arguments);nfHeader()};
+const _at=adminTab;adminTab=function(){_at.apply(this,arguments);nfHeader()};
+
+/* admin tabs: icon + label (same buttons, same actions) */
+const TAB_LABEL={dashboard:'Dashboard',inventory:'Inventory',chemicals:'Chemicals',records:'Receipts & Borrowers',labreq:'Lab Requests',report:'Usage Report',photos:'Featured Photos',settings:'Settings'};
+adminBadges=function(){
+  const od=records.filter(r=>statusOf(r)==='overdue').length,pend=labRequests.filter(r=>r.status==='pending').length;
+  document.querySelectorAll('.adminTabs button[data-tab]').forEach(b=>{const k=b.dataset.tab,n=k==='records'?od:k==='labreq'?pend:0;b.innerHTML=`<i class="nfIco" aria-hidden="true"></i><span>${esc(TAB_LABEL[k]||k)}</span>`+(n?`<span class="redDot">${n}</span>`:'')});
+};
+if(typeof confirmReturn==='function'){const _cr=confirmReturn;confirmReturn=function(){const r=_cr.apply(this,arguments);Promise.resolve(r).then(()=>adminBadges());return r}}
+
+/* ---------- home ---------- */
+function nfHome(){
+  if(!$('nfBody'))return;
+  const t=isTeacherLevel();
+  $('portalTitle').textContent=t?'TEP Science Laboratory Portal':'TEP Science Laboratory';
+  const avail=inventory.reduce((a,x)=>a+(Number(x.stock)||0),0);
+  const stats=[['🕒','Lab Hours',LAB_HOURS],['📦','Available Apparatus',avail.toLocaleString('en-PH')]];
+  if(t){stats.push(['🧪','Chemicals Listed',(Array.isArray(CHEMICALS)?CHEMICALS.length:0).toLocaleString('en-PH')]);stats.push(['📅','Pending Lab Requests',(labPublic||[]).filter(r=>r.status==='pending').length])}
+  $('nfStats').innerHTML=stats.map(([i,l,v])=>`<span><span aria-hidden="true">${i}</span>${l}: <b>${esc(String(v))}</b></span>`).join('');
+  $('nfCta').innerHTML=t?'':'<button type="button" onclick="showScreen(\'menuScreen\')">Open Borrowing Kiosk →</button>';
+  $('nfBody').className=t?'teacher':'student';
+  if(!t){
+    const hc=$('homeChoices');hc.className='nfCard';hc.style.padding='0';
+    hc.innerHTML='<div class="nfBig"><div class="nfBigIco" aria-hidden="true">🔬</div><div><h2>Borrow Tools &amp; Equipment</h2><p>Browse laboratory apparatus and equipment, prepare your order, and submit a borrowing request.</p><ol class="nfFlow"><li>Choose items</li><li>Review order</li><li>Get your receipt</li><li>Fill out the borrower’s form</li></ol><button type="button" onclick="showScreen(\'menuScreen\')">Open Borrowing Kiosk →</button></div></div>';
+    $('nfTiles').innerHTML=CATS.map(c=>{const n=inventory.filter(x=>x.category===c).length;return `<button type="button" class="nfTile" data-cat="${esc(c)}" onclick="nfOpenCat(this.dataset.cat)"><span class="e" aria-hidden="true">${CAT_ICON[c]||'🧪'}</span><span>${esc(c)}<small>${n} item${n===1?'':'s'}</small></span><span class="c" aria-hidden="true">›</span></button>`}).join('');
+    $('nfNotes').innerHTML='<h3>Laboratory Guidelines &amp; Reminders</h3><ul>'+REMINDERS.map(r=>`<li>${esc(r)}</li>`).join('')+'</ul>';
+  }else{
+    $('homeChoices').style.padding='';
+    const list=(labPublic||[]).slice(0,5);
+    $('nfNotes').innerHTML='<h3>Laboratory Requests</h3>'+(list.length?list.map(r=>`<div class="reqRow"><span class="reqName">${esc(r.teacher)}</span>${pill(r.status)}</div>`).join(''):'<p class="muted">No laboratory requests yet.</p>')+'<button type="button" class="nfTile" style="margin-top:14px;padding:12px 16px;font-size:16px;width:100%" onclick="showScreen(\'labRequestScreen\')">Open Lab Requests<span class="c" aria-hidden="true">›</span></button>';
+  }
+}
+const _rh=renderHome;renderHome=function(){_rh.apply(this,arguments);nfHome()};
+['redrawInventory','refreshLabPublic','refreshChemicals'].forEach(n=>{const f=window[n];if(typeof f!=='function')return;window[n]=function(){const r=f.apply(this,arguments);Promise.resolve(r).then(()=>{if(activeId()==='portalScreen')nfHome()},()=>{});return r}});
+
+/* ---------- kiosk: borrow list sidebar ---------- */
+function nfSide(){
+  const box=$('nfSideCard');if(!box)return;
+  const en=Object.entries(cart).filter(([,q])=>q>0),n=en.reduce((a,[id,q])=>a+(isChemical(id)?1:q),0);
+  box.innerHTML=`<div class="nfSideHead"><h3><span aria-hidden="true">🛒</span>Your Borrow List</h3><small>${n} item${n===1?'':'s'} selected</small></div>`+
+  (en.length?en.map(([id,q])=>{const x=cartItem(id),nm=esc(x&&x.name||'Item');
+    return isChemical(id)
+      ?`<div class="nfLine"><span class="n">${nm}<small>${esc(chemicalRequests[id]||'Amount not set')}</small></span><button type="button" class="nfX" aria-label="Remove ${nm}" onclick="removeCartItem('${id}')">✕</button></div>`
+      :`<div class="nfLine"><span class="n">${nm}</span><span class="nfQty"><button type="button" aria-label="One less ${nm}" onclick="changeQty('${id}',-1)">−</button><b>${q}</b><button type="button" aria-label="One more ${nm}" onclick="changeQty('${id}',1)">+</button></span><button type="button" class="nfX" aria-label="Remove ${nm}" onclick="removeCartItem('${id}')">✕</button></div>`}).join('')
+  :'<div class="nfEmpty">No items yet. Tap <b>Add item</b> on any card to start your list.</div>')+
+  `<div class="nfSideFoot"><div class="nfSum">Items selected: <b>${n}</b></div><button type="button" ${n?'':'disabled'} onclick="openReview()">Continue to Review →</button><p>Check the quantities on the next step.</p></div>`;
+}
+const _rc=renderCart;renderCart=function(){_rc.apply(this,arguments);nfSide()};
+const _ani=animateItemToCart;animateItemToCart=function(){
+  const s=document.querySelector('.nfSide');
+  if(activeId()==='menuScreen'&&s&&getComputedStyle(s).display!=='none'){const c=$('nfSideCard');c.classList.remove('nfFlash');void c.offsetWidth;c.classList.add('nfFlash');return}
+  return _ani.apply(this,arguments)};
+
+/* ---------- start ---------- */
+adminBadges();renderCart();renderTopMenu();
+if(activeId()==='portalScreen')nfHome();
+}catch(err){console.error('New face failed:',err)}})();
+</script>
+
 </body></html>
