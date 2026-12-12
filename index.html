@@ -667,7 +667,7 @@ body.nfChoose #borrowScreen>.hero>button{display:none}
 </style>
 
 </head><body>
-<header id="nfHeader"><div class="nfHin"><button type="button" class="nfBrand" onclick="nfGoHome()" aria-label="TEP Science Laboratory home"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfalNFZ_Zrm9thsr3QG5CstWgEowMmkJhm3Nyl4KEQIw&amp;s=10" alt="St. Mary’s College of Tagum, Inc." referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://3.bp.blogspot.com/-03UlVP6OjlY/Uw9N1LEm4vI/AAAAAAAAAKc/rCdyNaO4BHw/s1600/SMC%2BLOGO%2BINC.jpg'"><span class="nfLab">TEP SCIENCE<br>LABORATORY</span></button><div class="nfRight"><nav class="nfNav" id="nfNav" aria-label="Main"></nav><div id="nfWho"></div></div></div></header>
+<header id="nfHeader"><div class="nfHin"><button type="button" class="nfBrand" onclick="nfGoHome()" aria-label="TEP Science Laboratory home"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfalNFZ_Zrm9thsr3QG5CstWgEowMmkJhm3Nyl4KEQIw&amp;s=10" alt="St. Mary’s College of Tagum, Inc." referrerpolicy="no-referrer" onclick="event.stopPropagation();nfLogoTap()" onerror="this.onerror=null;this.src='https://3.bp.blogspot.com/-03UlVP6OjlY/Uw9N1LEm4vI/AAAAAAAAAKc/rCdyNaO4BHw/s1600/SMC%2BLOGO%2BINC.jpg'"><span class="nfLab">TEP SCIENCE<br>LABORATORY</span></button><div class="nfRight"><nav class="nfNav" id="nfNav" aria-label="Main"></nav><div id="nfWho"></div></div></div></header>
 <div class="school-masthead">
   <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfalNFZ_Zrm9thsr3QG5CstWgEowMmkJhm3Nyl4KEQIw&amp;s=10" alt="St. Mary’s College of Tagum banner" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://3.bp.blogspot.com/-03UlVP6OjlY/Uw9N1LEm4vI/AAAAAAAAAKc/rCdyNaO4BHw/s1600/SMC%2BLOGO%2BINC.jpg';this.alt='St. Mary’s College of Tagum official seal';">
   <h1>TEP Science Lab Borrowers Web</h1>
@@ -680,7 +680,6 @@ body.nfChoose #borrowScreen>.hero>button{display:none}
 <p>Welcome! Before we begin, please tell us who you are.</p>
 <h2>Are you a student?</h2>
 <div class="gateBtns"><button type="button" onclick="chooseRole('student')">Yes</button><button type="button" class="gateNo" onclick="chooseRole('no')">No</button></div>
-<div class="nfGateFoot">Admin portal access /<button type="button" onclick="openAdmin()">🔒 Admin Login</button></div>
 </div></div></section>
 
 <section id="teacherLoginScreen" class="screen"><div class="gateWrap"><div class="gateCard">
@@ -911,7 +910,7 @@ async function applyBorrowerFields(pdfDoc,fields){
   BMEM.forEach((sl,i)=>{
     const t=String(fields['group_member_'+(i+1)]||'').trim();if(!t)return;
     const W=sl.x1-sl.x0-6,z=bFitSize(font,t,W,8,5.5);
-    page.drawText(bTrunc(font,t,W,z),{x:sl.x0+3,y:sl.b+BLIFT+0.6,size:z,font,color:black});
+    {const tt=bTrunc(font,t,W,z),tw=font.widthOfTextAtSize(tt,z);page.drawText(tt,{x:sl.x0+((sl.x1-sl.x0)-tw)/2,y:sl.b+BLIFT+0.6,size:z,font,color:black})}
   });
 }
 async function createCompletedBorrowerPdf(fields){
@@ -1103,7 +1102,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeTopMenu
 </script>
 <script>
 /* ===== ACCESS GATE · TEACHER AREA · LAB REQUESTS · USAGE REPORT · LAB PHOTOS ===== */
-const TEACHER_PASSWORD='Tepscience2026';
+const TEACHER_PASSWORD='smcteacher';
 const LAB_PHOTOS_FROM_DRIVE=true;
 const lid=id=>document.getElementById(id);
 let userRole=null; // null | 'student' | 'teacher' | 'admin'
@@ -2056,7 +2055,7 @@ if(stps.length===4){stps[1].querySelector('span').textContent='Review order';stp
 const bsHero=document.querySelector('#borrowScreen>.hero');
 if(bsHero){const bb=bsHero.querySelector('button');if(bb){bb.textContent='Change form type';bb.setAttribute('onclick','nfChooseAgain()')}
   bsHero.insertAdjacentHTML('afterend','<div class="panel" id="nfChoice"><h2>How do you want to fill out the borrower’s form?</h2><p>Your items are already filled in. Choose one:</p><div class="nfChoiceBtns"><button type="button" onclick="nfPickForm(true)"><span aria-hidden="true">📝</span><b>Step-by-step form</b><small>Answer a few short questions, one page at a time.</small></button><button type="button" class="nfAlt" onclick="nfPickForm(false)"><span aria-hidden="true">📄</span><b>Fill out the PDF form directly</b><small>Type straight into the official TEPlab-FO-001 form.</small></button></div></div>')}
-document.querySelector('main.wrap').insertAdjacentHTML('beforeend','<section id="thanksScreen" class="screen"><div class="gateWrap"><div class="gateCard nfThanks"><div class="nfCheck" aria-hidden="true">✓</div><h1>Thank you!</h1><p>Your borrowing request <b id="nfThxId"></b> has been submitted.</p><div class="nfThxStatus" id="nfThxStatus" aria-live="polite">Your form was submitted.</div><div class="nfThxBtns"><button type="button" onclick="nfNextOrder()">Borrow more items</button><button type="button" class="secondary" onclick="nfThanksHome()">Back to Home</button></div></div></div></section>');
+document.querySelector('main.wrap').insertAdjacentHTML('beforeend','<section id="thanksScreen" class="screen"><div class="gateWrap"><div class="gateCard nfThanks"><div class="nfCheck" aria-hidden="true">✓</div><h1>Thank you!</h1><p>Your borrowing request <b id="nfThxId"></b> has been submitted.</p><div class="nfThxBtns"><button type="button" onclick="nfNextOrder()">Borrow more items</button><button type="button" class="secondary" onclick="nfThanksHome()">Back to Home</button></div></div></div></section>');
 
 let nfMode=null,nfPaperRid=null,nfPending=0;
 function saveDraft(){
@@ -2075,6 +2074,7 @@ const _obf=openBorrowerForm;openBorrowerForm=function(){
   const prev=lsGet(FKEY);
   _obf.apply(this,arguments);
   nfPaperRid=currentReceipt&&currentReceipt.id;
+  {const dr=$('pf_date_requested');if(dr&&!dr.value){const n=new Date();dr.value=new Date(n-n.getTimezoneOffset()*60000).toISOString().slice(0,10);if(window.wzGo)_wzGoReq(0)}}
   if(prev&&prev.rid===nfPaperRid){
     Object.entries(prev.fields||{}).forEach(([k,v])=>{const e=document.querySelector('#paper [name="'+CSS.escape(k)+'"]');if(e){if(e.type==='checkbox')e.checked=!!v;else{e.value=v;if(e._fit)e._fit()}}});
     if(prev.mode===true||prev.mode===false){_wz(prev.mode);nfMode=prev.mode;document.body.classList.remove('nfChoose');if(window.wzGo)wzGo(0);window.scrollTo(0,0)}
@@ -2088,43 +2088,120 @@ const _ssR=showScreen;showScreen=function(id){
   return _ssR.apply(this,arguments);
 };
 
-/* Done: show the thank-you screen right away; Google Drive saving continues in the background */
-const nfResult={};
-const _send=sendBorrowRecordToDrive;sendBorrowRecordToDrive=function(p){
-  const pr=_send.apply(this,arguments);
-  if(p&&p.action==='saveBorrower')Promise.resolve(pr).then(()=>{nfResult[p.receiptId]=true},()=>{nfResult[p.receiptId]=false});
-  return pr;
+/* ===== Required lines: the borrower's form cannot be finished while any line is empty ===== */
+const REQ=[
+ ['subject','Subject',0],['experiment_no_title','Experiment No. & Title',0],['group_no','Group No.',0],['course_year_section','Course, Year & Section',0],['laboratory_room','Laboratory Room',0],['time_needed','Time Needed',0],['date_requested','Date Requested',0],['date_needed','Date Needed',0],
+ ['group_leader','Group Leader',1],['subject_teacher','Subject Teacher',1],['group_member_1','At least one Group Member',1],
+ ['level','Level (SHS, JHS or Tertiary)',2]
+];
+const pfv=n=>{const e=$('pf_'+n);return e?(e.value||'').trim():''};
+function missingLines(){
+  return REQ.filter(([k])=>k==='level'?!['shs','jhs','tertiary'].some(n=>{const e=$('pf_'+n);return e&&e.checked}):!pfv(k)).map(([k,l,s])=>({k,l,s}));
+}
+function curStep(){const m=/Step (\d)/.exec(($('wizard')||{}).textContent||'');return m?+m[1]-1:0}
+function fieldEls(k){
+  const wiz=document.body.classList.contains('wzOn');
+  if(k==='level'){
+    if(wiz){const c=document.querySelector('#wizard input[type=checkbox]');return c?[c.closest('.row')||c.parentElement]:[]}
+    return ['shs','jhs','tertiary'].map(n=>$('pf_'+n)).filter(Boolean);
+  }
+  const e=wiz&&$('wz_'+k)?$('wz_'+k):$('pf_'+k);return e?[e]:[];
+}
+function clearErr(){document.querySelectorAll('.nfInvalid').forEach(e=>e.classList.remove('nfInvalid'));const b=$('nfFormErr');if(b)b.hidden=true}
+function showErr(miss){
+  clearErr();
+  let b=$('nfFormErr');
+  if(!b){b=document.createElement('div');b.id='nfFormErr';b.setAttribute('role','alert');const hero=document.querySelector('#borrowScreen>.hero');hero.insertAdjacentElement('afterend',b)}
+  b.innerHTML='<b>Please fill in every line before you continue.</b><br>Missing: '+miss.map(m=>esc(m.l)).join(', ')+'.';
+  b.hidden=false;b.classList.remove('nfShake');void b.offsetWidth;b.classList.add('nfShake');
+  let first=null;
+  miss.forEach(m=>fieldEls(m.k).forEach(e=>{e.classList.add('nfInvalid');if(!first)first=e}));
+  if(first){first.scrollIntoView({block:'center',behavior:'smooth'});if(first.tagName==='INPUT'&&first.type!=='checkbox')setTimeout(()=>first.focus({preventScroll:true}),350)}
+  else b.scrollIntoView({block:'center',behavior:'smooth'});
+}
+function nfFormOK(){
+  const miss=missingLines();
+  if(!miss.length){clearErr();return true}
+  if(document.body.classList.contains('wzOn')){
+    const first=Math.min(...miss.map(m=>m.s)),cur=curStep();
+    if(first!==cur){_wzGoReq(first-cur)}
+    const here=miss.filter(m=>m.s===first);
+    setTimeout(()=>showErr(here),first!==cur?80:0);
+  }else showErr(miss);
+  return false;
+}
+const _wzGoReq=window.wzGo;
+window.wzGo=function(d){
+  if(d>0){const cur=curStep(),miss=missingLines().filter(m=>m.s===cur);if(miss.length){showErr(miss);return}clearErr()}
+  else if(d<0)clearErr();
+  return _wzGoReq.apply(this,arguments);
 };
-function thxStatus(rid,state){
-  const el=$('nfThxStatus');if(!el||$('nfThxId').textContent!==rid)return;
-  el.className='nfThxStatus'+(state==='saved'?' ok':state==='failed'?' bad':'');
-  if(state==='saving')el.textContent='⏳ Saving your form to Google Drive in the background. You can keep using the kiosk — just don’t close this page for a few seconds.';
-  else if(state==='saved')el.textContent='✓ Your form and receipt are saved to Google Drive.';
-  else el.innerHTML='⚠ Your form was not saved to Google Drive (check the internet connection).<br>'+(nfPaperRid===rid?'<button type="button" onclick="nfRetry()">Try again</button><button type="button" class="secondary" onclick="downloadBorrowerPDF()">Download PDF</button>':'Please tell the laboratory staff your request number.');
+/* red marks disappear as soon as the line is filled */
+$('borrowScreen').addEventListener('input',e=>{
+  const t=e.target;if(t.classList&&t.classList.contains('nfInvalid')&&(t.type==='checkbox'||t.value.trim()))t.classList.remove('nfInvalid');
+  if(!missingLines().length)clearErr();
+});
+$('borrowScreen').addEventListener('change',e=>{
+  if(e.target.type==='checkbox'){document.querySelectorAll('.nfInvalid').forEach(x=>{if(x.type==='checkbox'||x.querySelector&&x.querySelector('input[type=checkbox]'))x.classList.remove('nfInvalid')});if(!missingLines().length)clearErr()}
+});
+
+/* Done: thank-you right away. The form is put in a saved outbox on this device first,
+   then sent to Google Drive in the background. If the page is closed before it finishes,
+   it is sent automatically the next time this kiosk page is opened. */
+const OUTBOX_DB='tep_outbox',OUTBOX_STORE='jobs';
+function obOpen(){return new Promise((res,rej)=>{const q=indexedDB.open(OUTBOX_DB,1);q.onupgradeneeded=()=>q.result.createObjectStore(OUTBOX_STORE,{keyPath:'rid'});q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
+async function obDo(mode,fn){const db=await obOpen();return new Promise((res,rej)=>{const tx=db.transaction(OUTBOX_STORE,mode),st=tx.objectStore(OUTBOX_STORE);let out;const r=fn(st);if(r)r.onsuccess=()=>{out=r.result};tx.oncomplete=()=>{db.close();res(out)};tx.onerror=tx.onabort=()=>{db.close();rej(tx.error)}})}
+const obPut=job=>obDo('readwrite',st=>st.put(job));
+const obDel=rid=>obDo('readwrite',st=>st.delete(rid));
+const obAll=()=>obDo('readonly',st=>st.getAll());
+const LS_OUT='tep_outbox_fallback';
+const lsOutAll=()=>{try{return JSON.parse(localStorage.getItem(LS_OUT)||'[]')}catch(e){return[]}};
+const lsOutSet=a=>{try{localStorage.setItem(LS_OUT,JSON.stringify(a))}catch(e){}};
+async function queueJob(job){try{await obPut(job)}catch(e){const a=lsOutAll().filter(j=>j.rid!==job.rid);a.push(job);lsOutSet(a)}}
+async function unqueueJob(rid){try{await obDel(rid)}catch(e){}lsOutSet(lsOutAll().filter(j=>j.rid!==rid))}
+async function allJobs(){let a=[];try{a=await obAll()||[]}catch(e){}const seen=new Set(a.map(j=>j.rid));return a.concat(lsOutAll().filter(j=>!seen.has(j.rid)))}
+
+const sending=new Set();
+async function sendJob(job){
+  if(sending.has(job.rid))return;
+  sending.add(job.rid);
+  try{
+    if(!job.payload){
+      const out=await createCompletedBorrowerPdf(job.fields);
+      const r=job.receipt;
+      job.payload={action:'saveBorrower',receiptId:r.id,borrower:{...job.form,receiptDate:r.date,totalItems:r.total},items:r.items,receiptText:receiptText(r),pdfBase64:bytesToBase64(out)};
+      await queueJob(job);
+    }
+    await sendBorrowRecordToDrive(job.payload);
+    await unqueueJob(job.rid);
+  }catch(e){/* stays in the outbox; tried again automatically */}
+  finally{sending.delete(job.rid)}
 }
-let nfLast=null;
-function runSave(r){
-  nfPending++;thxStatus(r.id,'saving');
-  const realAlert=window.alert;window.alert=function(m){if(/Google Drive save failed/i.test(String(m)))return;return realAlert.apply(window,arguments)};
-  delete nfResult[r.id];
-  const keep=currentReceipt;currentReceipt=r;
-  const pr=_sbf();
-  currentReceipt=keep;
-  Promise.resolve(pr).catch(()=>{}).then(()=>{window.alert=realAlert;nfPending--;thxStatus(r.id,nfResult[r.id]?'saved':'failed')});
+let flushing=false;
+async function flushOutbox(){
+  if(flushing||!navigator.onLine)return;flushing=true;
+  try{for(const j of await allJobs())await sendJob(j)}finally{flushing=false}
 }
-const _sbf=saveBorrowerForm;
-saveBorrowerForm=function(){
+window.addEventListener('online',flushOutbox);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')flushOutbox()});
+setInterval(()=>{allJobs().then(a=>{if(a.length)flushOutbox()})},60000);
+setTimeout(flushOutbox,2500);
+
+saveBorrowerForm=async function(){
   const b=$('doneBorrowerBtn');if(b&&b.disabled)return;
-  try{collectBorrowerFields()}catch(e){alert(e.message);return}
-  const r=currentReceipt;nfLast=r;lsDel(FKEY);
+  if(!nfFormOK())return;
+  let fields;try{fields=collectBorrowerFields()}catch(e){alert(e.message);return}
+  const r=currentReceipt,form={...fields,savedAt:new Date().toISOString()};r.form=form;
+  safeWrite('tep_records',records);
+  lsDel(FKEY);
+  const job={rid:r.id,receipt:JSON.parse(JSON.stringify(r)),fields,form,queuedAt:Date.now()};
   $('nfThxId').textContent=r.id;
   showScreen('thanksScreen');
-  runSave(r);
+  await queueJob(job);
+  sendJob(job);
 };
-window.nfRetry=function(){if(!nfLast)return;const b=$('doneBorrowerBtn');if(b){b.disabled=false}runSave(nfLast)};
 window.nfNextOrder=function(){currentReceipt=null;showScreen('menuScreen')};
 window.nfThanksHome=function(){currentReceipt=null;showScreen('portalScreen')};
-window.addEventListener('beforeunload',e=>{if(nfPending>0){e.preventDefault();e.returnValue=''}});
 const _ls=leaveSession;leaveSession=function(){lsDel(FKEY);return _ls.apply(this,arguments)};
 
 /* refresh keeps your place: session also backed up for 30 minutes */
@@ -2247,4 +2324,352 @@ if(activeId()==='portalScreen')nfHome();
 }catch(err){console.error('New face failed:',err)}})();
 </script>
 
+<style>
+/* admin login is hidden: tap the school logo to open it */
+.nfAdminBtn{display:none!important}
+#adminLogin{text-align:center}
+#adminLogin .nfPw{max-width:420px;margin:18px auto 0}
+#adminLogin .nfPw input{width:100%;min-height:56px;font-size:18px;padding:0 54px 0 50px;border:1.5px solid #c9d6ee;border-radius:12px}
+#adminLogin .nfPw .nfLock{bottom:15px}
+#adminLogin .nfPw .nfEye{bottom:4px}
+#adminLogin .nfSignIn{margin-top:18px;min-width:220px;min-height:52px;font-size:17px;border-radius:12px}
+#adminLogin [hidden]{display:none!important}
+#adminLogin .nfOldLink{display:block;margin:14px auto 0;background:none!important;box-shadow:none!important;color:var(--nf-blue2)!important;font-size:14px;padding:4px;min-height:0;text-decoration:underline}
+</style>
+<script>
+/* ===== Admin: password only, opened by tapping the school logo ===== */
+(function(){try{
+const ADMIN_USER='admin',ADMIN_PASSWORD='adminsmc';
+const $=id=>document.getElementById(id);
+window.nfLogoTap=function(){openAdmin();setTimeout(()=>{const p=$('loginPass');if(p&&!adminOK)p.focus()},80)};
+window.nfToggleAdminPw=function(b){const i=$('loginPass'),s=i.type==='password';i.type=s?'text':'password';b.textContent=s?'🙈':'👁';b.setAttribute('aria-label',s?'Hide password':'Show password')};
+renderAdminLogin=function(){
+  const box=$('adminLogin');if(!box)return;
+  box.innerHTML=`<h2>Admin Login</h2><p class="hint">Enter the admin password.</p>
+  <div class="field nfOldUser" id="nfOldUserRow" hidden style="max-width:420px;margin:14px auto 0;text-align:left"><label for="loginUser">OLD USERNAME</label><input id="loginUser" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+  <div class="nfPw"><span class="nfLock" aria-hidden="true">🔒</span><input id="loginPass" type="password" placeholder="Enter admin password" autocomplete="current-password" aria-label="Admin password" onkeydown="if(event.key==='Enter')loginAdmin()"><button type="button" class="nfEye" aria-label="Show password" onclick="nfToggleAdminPw(this)">👁</button></div>
+  <button type="button" class="nfSignIn" onclick="loginAdmin()">Sign in</button>
+  <div class="gateMsg" id="loginMsg" aria-live="polite"></div>
+  <button type="button" class="nfOldLink" id="nfOldLink" hidden onclick="document.getElementById('nfOldUserRow').hidden=false;this.hidden=true;document.getElementById('loginUser').focus()">Still using the old login? Sign in with the old username</button>`;
+};
+loginAdmin=async function(){
+  const m=$('loginMsg'),p=$('loginPass').value,row=$('nfOldUserRow'),oldU=row&&!row.hidden?$('loginUser').value.trim():'';
+  if(!p){m.textContent='Enter the password.';return}
+  m.textContent='Signing in…';
+  let r;
+  try{r=await jsonp({action:'adminLogin',user:oldU||ADMIN_USER,h:await pwHash(p)},30000)}
+  catch(e){m.textContent=/https/.test(e.message)?e.message:'Could not reach Google. Check the internet connection and try again.';return}
+  if(!r||!r.success){m.textContent='Incorrect password.';$('loginPass').value='';const l=$('nfOldLink');if(l&&row.hidden)l.hidden=false;return}
+  adminToken=r.token;adminOK=true;userRole='admin';settings.user=r.user;$('loginPass').value='';
+  if(oldU){try{await adminCall('adminChangeLogin',{user:ADMIN_USER,h:await pwHash(ADMIN_PASSWORD)});settings.user=ADMIN_USER}catch(e){}}
+  openAdmin();renderTopMenu();adminLoadAll();
+};
+/* Settings: only the password can be changed; the hidden username stays "admin" */
+saveSettings=async function(){
+  const p=$('setPass').value;
+  if(!p)return alert('Type a new password first.');
+  if(p.length<8)return alert('The new password must be at least 8 characters.');
+  try{await adminCall('adminChangeLogin',{user:ADMIN_USER,h:await pwHash(p)});settings.user=ADMIN_USER;$('setPass').value='';alert('Admin password updated on every device.')}
+  catch(e){alert(e.message)}
+};
+const su=$('setUser');if(su){const f=su.closest('.field');if(f)f.style.display='none'}
+if(!adminOK&&$('adminLogin'))renderAdminLogin();
+}catch(err){console.error('Admin login update failed:',err)}})();
+</script>
+<style>
+/* ===== Compact layout: smaller blue banners, less scrolling (phones especially) ===== */
+.nfBand,.screen>.hero,#chemicalScreen>.chemLocatorHead{padding:24px var(--nf-gut)!important;margin-bottom:20px!important;background-size:auto 100%,auto!important}
+#portalScreen .nfBand{padding:28px var(--nf-gut) 30px!important;margin-bottom:22px!important}
+.nfBand h1,.screen>.hero h1,.chemLocatorHead h1{font-size:clamp(22px,2.6vw,34px)!important;margin-bottom:4px!important}
+.nfBand p,.screen>.hero .muted{font-size:clamp(14px,1.3vw,17px)!important}
+.nfPill{font-size:12px;padding:5px 12px;margin-bottom:10px}
+.nfKick{font-size:12px;margin-bottom:4px}
+.nfCta{margin-top:16px}
+.nfCta button{font-size:16px;padding:11px 24px}
+.nfStats{margin-top:16px;gap:8px}
+.nfStats>span{font-size:13.5px;padding:6px 11px}
+#nfBody{gap:18px}
+.nfBig{padding:22px;gap:20px}
+.nfBigIco{width:90px;height:90px;font-size:46px}
+#homeChoices .portalChoice{padding:22px!important}
+#homeChoices .portalIcon{width:60px;height:60px;font-size:28px}
+#nfTiles{gap:12px}
+.nfTile{padding:14px 16px;font-size:16px}
+#gateScreen .gateWrap,#teacherLoginScreen .gateWrap,#thanksScreen .gateWrap{padding:32px 16px;min-height:calc(100vh - 92px - 80px)}
+.gateCard{padding:34px clamp(20px,5vw,52px) 28px!important}
+.gateCard h1{font-size:clamp(26px,3.8vw,42px)!important}
+.gateCard h2{margin:20px 0 14px!important}
+.gateBtns button{min-height:64px!important}
+main.wrap{padding-bottom:80px!important}
+#nfFooter{padding:14px 16px}
+
+@media(max-width:640px){
+ /* banners: short and simple */
+ .nfBand,.screen>.hero,#chemicalScreen>.chemLocatorHead{padding:14px var(--nf-gut)!important;margin-bottom:12px!important;background-image:linear-gradient(115deg,#173a8f 0%,#1f4fc4 60%,#2b6ce6 100%)!important;background-size:100% 100%!important;background-position:0 0!important}
+ #portalScreen .nfBand{padding:16px var(--nf-gut)!important;margin-bottom:12px!important}
+ .nfBand h1,.screen>.hero h1,.chemLocatorHead h1{font-size:21px!important;line-height:1.2}
+ .nfBand p,.screen>.hero .muted,.chemLocatorHead p{font-size:13px!important}
+ .nfPill,.nfKick,.chemLocatorHead .chemEyebrow{display:none!important}
+ .nfCta{display:none}                       /* same button is in the card right below */
+ .nfStats{margin-top:10px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px}
+ .nfStats::-webkit-scrollbar{display:none}
+ .nfStats>span{flex:none;font-size:12px;padding:5px 9px;border-radius:7px}
+ .screen>.hero>button,.chemLocatorHead>button{padding:6px 12px;font-size:13px;min-height:0}
+ .screen>.hero{gap:8px!important}
+ /* step bar */
+ #stepBar{padding:8px var(--nf-gut)!important}
+ #stepBar .stp i{width:26px;height:26px;font-size:12px}
+ #stepBar .stp{font-size:12px}
+ /* student home */
+ #nfBody{gap:12px}
+ .nfBig{flex-direction:row!important;align-items:center;padding:14px!important;gap:12px}
+ .nfBigIco{width:52px!important;height:52px!important;font-size:26px!important}
+ .nfBig h2{font-size:18px;margin-bottom:4px}
+ .nfBig p,.nfFlow{display:none}
+ .nfBig button{font-size:14px;padding:9px 14px;margin-top:6px}
+ #nfTiles{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))!important;gap:8px}
+ .nfTile{padding:10px;font-size:13.5px;gap:8px;border-radius:10px}
+ .nfTile .e{font-size:20px}.nfTile .c{display:none}
+ .nfTile small{font-size:11px}
+ .nfCard{padding:14px;border-radius:12px}
+ .nfCard h3{font-size:17px;margin-bottom:10px}
+ #nfPhoto .slideshow{aspect-ratio:16/8}
+ #nfBody.teacher #nfPhoto .slideshow{aspect-ratio:16/8}
+ .nfCap{font-size:12px;margin-top:8px}
+ .nfNotes ul{font-size:13px;line-height:1.55}
+ .nfReq{padding:8px 0}.nfReqMain b{font-size:14px}.nfReqWhen{font-size:12px}
+ /* teacher service cards: one compact row each */
+ .portalChoices.three{gap:10px!important}
+ #homeChoices .portalChoice{display:grid!important;grid-template-columns:48px 1fr;column-gap:12px;row-gap:2px;align-items:center;padding:12px 14px!important;text-align:left}
+ #homeChoices .portalIcon{width:48px;height:48px;font-size:22px;grid-row:1 / 3}
+ #homeChoices .portalChoiceTitle{font-size:16px}
+ #homeChoices .portalChoiceText{display:none}
+ #homeChoices .portalAction{font-size:13px;padding:6px 12px;margin-top:2px;justify-self:start}
+ /* start / login / thank-you cards */
+ #gateScreen .gateWrap,#teacherLoginScreen .gateWrap,#thanksScreen .gateWrap{padding:16px 12px;min-height:0}
+ .gateCard{padding:22px 16px 18px!important;border-radius:16px!important}
+ .gateCard .portalEyebrow{font-size:11px!important;padding:6px 12px!important;margin-bottom:12px}
+ .gateCard h1{font-size:24px!important;margin-bottom:8px!important}
+ .gateCard p{font-size:14px}
+ .gateCard h2{font-size:19px!important;margin:14px 0 12px!important}
+ .gateBtns{gap:10px!important;margin-bottom:10px!important}
+ .gateBtns button{min-height:52px!important;font-size:18px!important}
+ .nfPw{margin-top:14px}.nfPw label{font-size:14px;margin-bottom:6px}
+ .gateCard .nfPw input[type=password],.gateCard .nfPw input[type=text]{min-height:50px!important;font-size:16px!important}
+ .nfPw .nfLock{bottom:13px}.nfEye{bottom:2px}
+ #teacherLoginScreen .gateCard .row{margin-top:14px!important;gap:10px}
+ #teacherLoginScreen .gateCard .row button{min-height:50px;font-size:17px}
+ .nfForgot{margin-top:14px;font-size:13px}
+ .nfThanks .nfCheck{width:60px;height:60px;font-size:30px;margin-bottom:10px}
+ .nfThxBtns{margin-top:16px;gap:10px}.nfThxBtns button{min-height:50px;font-size:16px}
+ /* form choice */
+ #nfChoice{padding:14px!important}
+ .nfChoiceBtns{gap:10px}
+ .nfChoiceBtns button{padding:14px;gap:2px}
+ .nfChoiceBtns span{font-size:24px}.nfChoiceBtns b{font-size:16px}.nfChoiceBtns small{font-size:13px}
+ /* admin */
+ .dashGrid{grid-template-columns:1fr 1fr!important;gap:10px!important;margin-bottom:14px!important}
+ .dashCard{padding:14px!important}.dashCard b{font-size:28px!important}.dashCard span{font-size:13px!important}
+ .dashBox{padding:14px!important}.dashBox h3{font-size:17px!important}
+ /* general */
+ .panel{padding:14px!important}
+ main.wrap{padding-bottom:70px!important}
+ #nfFooter{padding:10px 12px}
+ #nfFooter b{font-size:11.5px}
+ #nfFooter small{font-size:11px;margin-top:3px}
+}
+</style>
+<style>
+.nfMoreWrap{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0 4px}
+.nfMoreWrap small{color:#5b6782;font-size:13px}
+.nfMoreBtn{min-height:44px;padding:0 26px;border-radius:10px;font-size:15px;font-weight:700;background:#fff!important;color:var(--nf-blue2)!important;border:1.5px solid #b9cbee!important;box-shadow:none!important}
+#productGrid .product.nfHid{display:none!important}
+</style>
+<script>
+/* ===== Item list shows one page at a time ("Show more") so the page stays short ===== */
+(function(){try{
+const per=()=>window.innerWidth<=640?10:20;
+let shown=0,key='';
+function applyLimit(){
+  const g=document.getElementById('productGrid');if(!g)return;
+  const old=g.querySelector('.nfMoreWrap');if(old)old.remove();
+  const cards=[...g.querySelectorAll('.product')];
+  const k=String(activeCategory)+'|'+String(searchQuery);
+  if(k!==key){key=k;shown=per()}
+  cards.forEach((c,i)=>c.classList.toggle('nfHid',i>=shown));
+  if(cards.length>shown){
+    g.insertAdjacentHTML('beforeend',`<div class="nfMoreWrap"><small>Showing ${shown} of ${cards.length} items</small><button type="button" class="nfMoreBtn" onclick="nfShowMore()">Show more items</button></div>`);
+  }
+}
+window.nfShowMore=function(){shown+=per();applyLimit()};
+const _rm=renderMenu;renderMenu=function(){const r=_rm.apply(this,arguments);applyLimit();return r};
+if(document.querySelector('#menuScreen.active'))applyLimit();
+}catch(e){console.error('Show more failed:',e)}})();
+</script>
+<style>
+/* ===== Interactive layer: motion, feedback and small delights (functions unchanged) ===== */
+@keyframes nfIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes nfPop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes nfBump{0%{transform:scale(1)}35%{transform:scale(1.14)}100%{transform:scale(1)}}
+@keyframes nfRipple{to{transform:scale(3.2);opacity:0}}
+@keyframes nfShake{0%,100%{transform:none}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+@keyframes nfPulse{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.45)}60%{box-shadow:0 0 0 6px rgba(245,158,11,0)}}
+@keyframes nfCheck{0%{transform:scale(0) rotate(-20deg)}60%{transform:scale(1.15) rotate(4deg)}100%{transform:scale(1)}}
+@keyframes nfRing{from{box-shadow:0 0 0 0 rgba(22,131,74,.35)}to{box-shadow:0 0 0 26px rgba(22,131,74,0)}}
+@keyframes nfBurst{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+@keyframes nfToastIn{from{opacity:0;transform:translate(-50%,14px) scale(.96)}to{opacity:1;transform:translate(-50%,0)}}
+.screen.active{animation:nfIn .35s cubic-bezier(.2,.8,.2,1) both}
+.gateCard{animation:nfPop .45s cubic-bezier(.2,.8,.2,1) both}
+.gateCard.nfShake{animation:nfShake .45s ease}
+
+/* hover / press feedback (hover only on devices that have a mouse) */
+.product,.nfTile,.nfCard,.dashCard,.dashBox,#homeChoices .portalChoice,.nfProfile{transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,border-color .22s}
+@media(hover:hover){
+ #productGrid .product:hover{transform:translateY(-4px)!important;box-shadow:0 14px 28px rgba(20,48,107,.16)!important}
+ .nfTile:hover{transform:translateY(-3px)!important;box-shadow:0 10px 22px rgba(20,48,107,.12)!important}
+ #homeChoices .portalChoice:hover{transform:translateY(-5px)!important;box-shadow:0 18px 34px rgba(20,48,107,.16)!important;border-color:#9bb8ef!important}
+ .dashCard:hover{transform:translateY(-3px)}
+ .nfNav>button:hover .nfIco,#nfHeader .adminTabs button:hover .nfIco{transform:translateY(-3px) scale(1.1)}
+ .nfBrand img:hover{transform:scale(1.04)}
+}
+.nfNav .nfIco,#nfHeader .adminTabs .nfIco,.nfBrand img{transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+button:not(:disabled):active{transform:scale(.96)!important}
+.nfTile:active,#homeChoices .portalChoice:active{transform:scale(.98)!important}
+
+/* ripple */
+.product>button,.nfSideFoot>button,.gateBtns button,.nfBig button,.nfCta button,.portalAction,.nfSignIn,.nfThxBtns button,.nfChoiceBtns button,.nfMoreBtn,#teacherLoginScreen .gateCard .row button,.tab{position:relative;overflow:hidden}
+.nfRip{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);width:44px;height:44px;margin:-22px 0 0 -22px;pointer-events:none;animation:nfRipple .55s ease-out forwards}
+.nfAlt .nfRip,.nfMoreBtn .nfRip,.tab:not(.active) .nfRip,.gateNo .nfRip,.secondary .nfRip{background:rgba(31,79,196,.25)}
+
+/* product cards pop in one after another */
+#productGrid .product{animation:nfPop .4s cubic-bezier(.2,.8,.2,1) both}
+#productGrid .product:nth-child(1){animation-delay:0ms}
+#productGrid .product:nth-child(2){animation-delay:35ms}
+#productGrid .product:nth-child(3){animation-delay:70ms}
+#productGrid .product:nth-child(4){animation-delay:105ms}
+#productGrid .product:nth-child(5){animation-delay:140ms}
+#productGrid .product:nth-child(6){animation-delay:175ms}
+#productGrid .product:nth-child(7){animation-delay:210ms}
+#productGrid .product:nth-child(8){animation-delay:245ms}
+#productGrid .product:nth-child(9){animation-delay:280ms}
+#productGrid .product:nth-child(10){animation-delay:315ms}
+#productGrid .product:nth-child(11){animation-delay:350ms}
+#productGrid .product:nth-child(12){animation-delay:385ms}
+
+#productGrid .product>button.nfAdded{background:#16a34a!important}
+#productGrid .tagLow{animation:nfPulse 1.8s ease-in-out infinite}
+#productGrid h3 mark{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
+
+/* "Your order" button bumps when something is added */
+#cartLauncher.nfBump,#cartLauncher.nfBump *{animation:nfBump .45s ease}
+#nfSideCard .nfLine{animation:nfIn .25s ease both}
+
+/* toast */
+#nfToast{position:fixed;left:50%;width:max-content;bottom:24px;transform:translateX(-50%);z-index:1000;display:none;align-items:center;gap:12px;max-width:min(92vw,460px);background:#14306b;color:#fff;padding:12px 16px;border-radius:14px;box-shadow:0 14px 34px rgba(6,20,60,.35);font-size:14.5px;line-height:1.35}
+#nfToast.on{display:flex;animation:nfToastIn .3s cubic-bezier(.2,.8,.2,1) both}
+#nfToast b{font-weight:700}
+#nfToast button{flex:none;min-height:34px;padding:0 14px;border-radius:9px;background:#fff!important;color:#14306b!important;font-size:13px;font-weight:700;box-shadow:none!important}
+@media(max-width:640px){#nfToast{bottom:84px}}
+
+/* thank-you celebration */
+.nfThanks{position:relative}
+.nfThanks .nfCheck{animation:nfCheck .6s cubic-bezier(.2,.9,.3,1.2) both,nfRing 1.3s ease-out .3s 2}
+.nfConf{position:absolute;left:50%;top:92px;width:9px;height:14px;border-radius:2px;pointer-events:none;animation:nfBurst 1.3s cubic-bezier(.15,.7,.3,1) forwards}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .nfConf{display:none}
+}
+</style>
+<div id="nfToast" role="status" aria-live="polite"></div>
+<script>
+/* ===== Interactive layer (adds feedback only; borrowing, forms, Drive and admin logic are untouched) ===== */
+(function(){try{
+const $=id=>document.getElementById(id);
+const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const activeId=()=>{const a=document.querySelector('.screen.active');return a?a.id:''};
+
+/* toast */
+let tT=0;
+function toast(html,actionLabel,action){
+  const t=$('nfToast');
+  t.innerHTML='<span>'+html+'</span>'+(actionLabel?'<button type="button" id="nfToastBtn">'+actionLabel+'</button>':'');
+  const b=$('nfToastBtn');if(b)b.onclick=()=>{t.classList.remove('on');action()};
+  t.classList.remove('on');void t.offsetWidth;t.classList.add('on');
+  clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),2600);
+}
+
+/* add to list: button says "Added", Your order bumps, short toast, tiny vibration */
+const _atc=addToCart;addToCart=function(id,btn){
+  const before=cart[id]||0,r=_atc.apply(this,arguments),after=cart[id]||0;
+  if(after>before){
+    const it=inventory.find(x=>x.id===id),n=Object.entries(cart).reduce((a,[k,q])=>a+(q>0?(typeof isChemical==='function'&&isChemical(k)?1:q):0),0);
+    toast('✓ <b>'+esc(it?it.name:'Item')+'</b> added · '+n+' in your list','Review',()=>openReview());
+    const cl=$('cartLauncher');if(cl){cl.classList.remove('nfBump');void cl.offsetWidth;cl.classList.add('nfBump')}
+    if(btn&&btn.isConnected){if(!btn.dataset.t)btn.dataset.t=btn.textContent;btn.classList.add('nfAdded');btn.textContent='✓ Added';clearTimeout(btn._t);btn._t=setTimeout(()=>{if(btn.isConnected){btn.classList.remove('nfAdded');btn.textContent=btn.dataset.t}},900)}
+    try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
+  }
+  return r;
+};
+
+/* ripple on buttons */
+if(!RM)document.addEventListener('pointerdown',e=>{
+  const b=e.target.closest&&e.target.closest('.product>button,.nfSideFoot>button,.gateBtns button,.nfBig button,.nfCta button,.portalAction,.nfSignIn,.nfThxBtns button,.nfChoiceBtns button,.nfMoreBtn,#teacherLoginScreen .gateCard .row button,.tab');
+  if(!b||b.disabled)return;
+  const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='nfRip';s.style.left=(e.clientX-r.left)+'px';s.style.top=(e.clientY-r.top)+'px';
+  b.appendChild(s);setTimeout(()=>s.remove(),600);
+},{passive:true});
+
+/* numbers count up (hero chips and dashboard cards) */
+function countUp(el){
+  if(RM||el.dataset.cu)return;
+  const txt=el.textContent.trim();if(!/^[\d,]+$/.test(txt))return;
+  const end=+txt.replace(/,/g,'');el.dataset.cu='1';if(end<2)return;
+  const comma=txt.includes(','),t0=performance.now(),d=700;
+  (function step(t){const p=Math.min(1,(t-t0)/d),v=Math.round(end*(1-Math.pow(1-p,3)));el.textContent=comma?v.toLocaleString('en-PH'):String(v);if(p<1)requestAnimationFrame(step)})(t0);
+}
+let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;document.querySelectorAll('.nfStats b:not([data-cu]),.dashCard b:not([data-cu])').forEach(countUp)})}).observe(document.body,{childList:true,subtree:true});
+
+/* search words are highlighted in the results */
+function highlight(){
+  const qs=(typeof searchQuery==='string'?searchQuery:'').trim();if(!qs)return;
+  const re=new RegExp('('+qs.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');
+  document.querySelectorAll('#productGrid h3').forEach(h=>{
+    const t=h.textContent;if(!re.test(t))return;re.lastIndex=0;
+    h.textContent='';t.split(re).forEach((part,i)=>{if(i%2){const m=document.createElement('mark');m.textContent=part;h.appendChild(m)}else h.appendChild(document.createTextNode(part))});
+  });
+}
+const _rmH=renderMenu;renderMenu=function(){const r=_rmH.apply(this,arguments);highlight();return r};
+
+/* thank-you confetti + welcome toast + wrong password shake */
+function confetti(){
+  if(RM)return;const host=document.querySelector('.nfThanks');if(!host)return;
+  host.querySelectorAll('.nfConf').forEach(n=>n.remove());
+  const colors=['#2563eb','#f3c45a','#16a34a','#ef4444','#8b5cf6','#06b6d4'];
+  for(let i=0;i<34;i++){const s=document.createElement('i');s.className='nfConf';const a=Math.random()*Math.PI*2,d=90+Math.random()*130;
+    s.style.cssText='background:'+colors[i%colors.length]+';--x:'+Math.round(Math.cos(a)*d)+'px;--y:'+Math.round(Math.sin(a)*d-40)+'px;--r:'+Math.round(Math.random()*540-270)+'deg;animation-delay:'+Math.round(Math.random()*120)+'ms';
+    host.appendChild(s)}
+  setTimeout(()=>host.querySelectorAll('.nfConf').forEach(n=>n.remove()),1700);
+}
+let prev=activeId();
+const _ss=showScreen;showScreen=function(id){
+  const from=activeId(),r=_ss.apply(this,arguments);
+  if(from!==id)$('nfToast').classList.remove('on');
+  if(id==='thanksScreen')confetti();
+  if(id==='portalScreen'&&(from==='gateScreen'||from==='teacherLoginScreen')){
+    toast(userRole==='teacher'?'👋 Welcome, teacher!':'👋 Welcome! Pick your items to get started.');
+  }
+  return r;
+};
+function shake(sel){const c=document.querySelector(sel+' .gateCard');if(!c)return;c.classList.remove('nfShake');void c.offsetWidth;c.classList.add('nfShake')}
+if(typeof teacherLogin==='function'){const _tl=teacherLogin;teacherLogin=function(){const r=_tl.apply(this,arguments);const m=$('teacherPassMsg');if(m&&m.textContent.trim()&&activeId()==='teacherLoginScreen')shake('#teacherLoginScreen');return r}}
+const _la=loginAdmin;loginAdmin=async function(){const r=await _la.apply(this,arguments);const m=$('loginMsg');if(m&&/incorrect/i.test(m.textContent)){const c=$('adminLogin');if(c){c.classList.remove('nfShake');void c.offsetWidth;c.classList.add('nfShake')}}return r};
+}catch(err){console.error('Interactive layer failed:',err)}})();
+</script>
+<style>
+.nfInvalid{outline:2px solid #dc2626!important;outline-offset:1px;background-color:#fef2f2!important;border-radius:6px}
+#nfFormErr{margin:0 0 14px;padding:12px 16px;border-radius:12px;background:#fef2f2;border:1.5px solid #fca5a5;color:#b42318;font-size:15px;line-height:1.5}
+#nfFormErr[hidden]{display:none!important}
+#nfFormErr b{display:block}
+</style>
 </body></html>
