@@ -1278,6 +1278,7 @@ function submitLabRequest(){
   const v=id=>lid(id).value.trim(),msg=lid('labReqMsg');msg.style.color='';
   const teacher=v('labTeacher'),subject=v('labSubject'),date=v('labDate');
   if(!teacher||!subject||!date){msg.style.color='var(--bad)';msg.textContent='Please enter your name, the subject/class and the date needed.';return}
+  if([teacher,subject,v('labRoom'),v('labPurpose')].some(x=>x&&/^(n\W*a|none|not applicable|\W+)$/i.test(x))){msg.style.color='var(--bad)';msg.textContent='“N/A” is not accepted. Please type the real information.';return}
   const from=v('labTimeFrom'),to=v('labTimeTo');
   if(from&&to&&to<=from){msg.style.color='var(--bad)';msg.textContent='“Time to” must be later than “Time from”.';return}
   labRequests.push({id:'LAB-'+Date.now().toString(36).toUpperCase(),teacher,subject,date,from,to,room:v('labRoom'),purpose:v('labPurpose'),status:'pending',createdAt:new Date().toISOString(),decidedAt:''});
@@ -2095,8 +2096,11 @@ const REQ=[
  ['level','Level (SHS, JHS or Tertiary)',2]
 ];
 const pfv=n=>{const e=$('pf_'+n);return e?(e.value||'').trim():''};
+const isNA=v=>{v=String(v||'').trim().toLowerCase();if(!v)return false;const t=v.replace(/[^a-z0-9ñ]/g,'');return !t||t==='na'||t==='none'||t==='notapplicable'};
 function missingLines(){
-  return REQ.filter(([k])=>k==='level'?!['shs','jhs','tertiary'].some(n=>{const e=$('pf_'+n);return e&&e.checked}):!pfv(k)).map(([k,l,s])=>({k,l,s}));
+  const miss=REQ.filter(([k])=>k==='level'?!['shs','jhs','tertiary'].some(n=>{const e=$('pf_'+n);return e&&e.checked}):(!pfv(k)||isNA(pfv(k)))).map(([k,l,s])=>({k,l,s}));
+  [2,3,4,5,6,7,8,9].forEach(n=>{if(isNA(pfv('group_member_'+n)))miss.push({k:'group_member_'+n,l:'Member '+n+' (leave it blank if none)',s:1})});
+  return miss;
 }
 function curStep(){const m=/Step (\d)/.exec(($('wizard')||{}).textContent||'');return m?+m[1]-1:0}
 function fieldEls(k){
@@ -2112,7 +2116,7 @@ function showErr(miss){
   clearErr();
   let b=$('nfFormErr');
   if(!b){b=document.createElement('div');b.id='nfFormErr';b.setAttribute('role','alert');const hero=document.querySelector('#borrowScreen>.hero');hero.insertAdjacentElement('afterend',b)}
-  b.innerHTML='<b>Please fill in every line before you continue.</b><br>Missing: '+miss.map(m=>esc(m.l)).join(', ')+'.';
+  b.innerHTML='<b>Please fill in every line before you continue. "N/A" is not accepted.</b><br>Please check: '+miss.map(m=>esc(m.l)).join(', ')+'.';
   b.hidden=false;b.classList.remove('nfShake');void b.offsetWidth;b.classList.add('nfShake');
   let first=null;
   miss.forEach(m=>fieldEls(m.k).forEach(e=>{e.classList.add('nfInvalid');if(!first)first=e}));
@@ -2138,7 +2142,7 @@ window.wzGo=function(d){
 };
 /* red marks disappear as soon as the line is filled */
 $('borrowScreen').addEventListener('input',e=>{
-  const t=e.target;if(t.classList&&t.classList.contains('nfInvalid')&&(t.type==='checkbox'||t.value.trim()))t.classList.remove('nfInvalid');
+  const t=e.target;if(t.classList&&t.classList.contains('nfInvalid')&&(t.type==='checkbox'||(t.value.trim()&&!isNA(t.value))))t.classList.remove('nfInvalid');
   if(!missingLines().length)clearErr();
 });
 $('borrowScreen').addEventListener('change',e=>{
@@ -2672,4 +2676,177 @@ const _la=loginAdmin;loginAdmin=async function(){const r=await _la.apply(this,ar
 #nfFormErr[hidden]{display:none!important}
 #nfFormErr b{display:block}
 </style>
+<style>
+#recordsList .tfGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+#recordsList button.tfFolder,#recordsList button.tfBack{color:inherit!important;background:rgba(56,189,248,.12)!important;border:1px solid rgba(56,189,248,.45)!important;border-radius:14px!important}
+#recordsList button.tfFolder{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 10px;text-align:center;width:100%;overflow-wrap:anywhere}
+.tfFolder i{font-size:38px;font-style:normal;line-height:1}
+.tfFolder small,.tfRow small{opacity:.8;font-weight:500}
+#recordsList button.tfBack{padding:8px 14px;margin-bottom:10px}
+.tfNew{display:inline-block;background:#dc2626;color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800}
+.tfSlot{margin:16px 0;border:1px solid rgba(56,189,248,.45);border-radius:14px;overflow:hidden}
+.tfLine{display:flex;flex-wrap:wrap;gap:4px 16px;padding:12px 14px;margin-bottom:8px;background:rgba(56,189,248,.2);font-size:15px}
+.tfSlot>.tfRow{margin:0 8px 8px}
+mark.tfGroup{background:#fde047;color:#111827;border-radius:8px;padding:2px 10px;font-weight:900}
+.tfRow{border:1px solid rgba(56,189,248,.35);border-radius:14px;margin-bottom:8px;background:rgba(56,189,248,.06)}
+.tfRow summary{cursor:pointer;padding:12px 14px;list-style:none;line-height:1.5}
+.tfRow summary::-webkit-details-marker{display:none}
+.tfRow summary b{display:block;font-size:16px}
+.tfRow summary small{display:block;overflow-wrap:anywhere}
+.tfRow>.record{margin:0 8px 8px}
+</style>
+<script>
+/* ===== BORROWERS IN TEACHER FOLDERS ===== */
+(function(){
+let openKey=null;const openRows=new Set(),closedTimes=new Set();
+/* one line per time of use, e.g. 9:00 AM to 12:00 NN */
+function useTime(r){
+  const raw=clean((r.form||{}).time_needed),p=raw.split(/\s*(?:-|–|—|\bto\b|\buntil\b)\s*/i);
+  const from=minutes(p[0]),to=p.length>1?minutes(p[1]):9999;
+  return {raw,from,to};
+}
+const clock=m=>((Math.floor(m/60)%12)||12)+':'+String(m%60).padStart(2,'0')+(m===720?'nn':m<720?'am':'pm');
+function setSlots(list){
+  list.forEach(x=>x.t=useTime(x.r));
+  list.forEach(x=>{           // only a start time typed: join the matching line if there is just one
+    if(x.t.from===9999||x.t.to!==9999)return;
+    const ends=[...new Set(list.filter(y=>dayOf(y.r)===dayOf(x.r)&&y.t.from===x.t.from&&y.t.to!==9999).map(y=>y.t.to))];
+    if(ends.length===1)x.t.to=ends[0];
+  });
+  list.forEach(x=>{const t=x.t;
+    x.slot=t.from===9999?'9999'+t.raw.toLowerCase():String(t.from).padStart(4,'0')+String(t.to).padStart(4,'0');
+    x.label=t.from===9999?(t.raw||'No time given'):clock(t.from)+(t.to!==9999?' – '+clock(t.to):'');
+  });
+}
+function groupRange(list){
+  const all=[...new Set(list.map(x=>groupNo(x.r)).filter(Boolean))],nums=all.filter(g=>/^\d+$/.test(g)).map(Number).sort((a,b)=>a-b),out=[];
+  for(let i=0;i<nums.length;i++){let j=i;while(nums[j+1]===nums[j]+1)j++;out.push(j>i?nums[i]+' to '+nums[j]:''+nums[i]);i=j}
+  out.push(...all.filter(g=>!/^\d+$/.test(g)));
+  return out.length?'Group #'+out.join(', '):'No group number';
+}
+/* new-order alerts: remembered on this device */
+const SEEN='tep_seen_orders',freshNow=new Set();
+let seen;try{seen=JSON.parse(localStorage.getItem(SEEN))}catch(e){}
+if(!seen||!seen.since)seen={since:Date.now(),ids:[]};
+const saveSeen=()=>{try{localStorage.setItem(SEEN,JSON.stringify(seen))}catch(e){}};
+saveSeen();
+const isNew=r=>!!r.form&&Date.parse(r.iso)>seen.since&&!seen.ids.includes(r.id);
+/* check for new orders every 30 seconds while the list is open */
+setInterval(()=>{
+  const tab=document.getElementById('recordsTab'),screen=document.getElementById('adminScreen');
+  if(document.hidden||!adminOK||!screen.classList.contains('active')||tab.classList.contains('hidden'))return;
+  if(tab.contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;
+  if(records.some(x=>x&&x.id&&recSnap.get(String(x.id))!==JSON.stringify(x))){pushRecordsChanges();return}   // send local changes first
+  loadReceiptsAdmin();
+},30000);
+const clean=s=>String(s||'').replace(/\s+/g,' ').trim();
+const TITLES=/^(mr|mrs|ms|miss|sir|maam|mam|madam|dr|doc|prof|teacher|tchr|engr)$/;
+const SUFFIX=/^(jr|sr|ii|iii|iv|lpt|maed|phd|edd|rmt|rn|rch|mat|msc)$/;
+const PARTICLE=/^(de|del|dela|delos|da|la|las|los|san|santa|santo|sta|sto|van|von)$/;
+function familyWords(s){
+  const parts=clean(s).toLowerCase().replace(/['’]/g,'').split(',').map(p=>p.replace(/\./g,' ').split(/\s+/).filter(w=>w&&!TITLES.test(w)&&!SUFFIX.test(w))).filter(p=>p.length);
+  if(!parts.length)return [];
+  const w=parts[0].slice();
+  if(parts.length>1)return w;               // written as "Cruz, Juan"
+  while(w.length>1&&w[w.length-1].length===1)w.pop();   // trailing initial, "Cruz J."
+  let i=w.length-1;while(i>0&&PARTICLE.test(w[i-1]))i--;
+  return w.slice(i);
+}
+const keyOf=s=>familyWords(s).join('').normalize('NFD').replace(/[^a-z0-9]/g,'')||'~none';
+const folderName=s=>familyWords(s).map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(' ')||'No teacher listed';
+function minutes(t){
+  const m=String(t||'').toLowerCase().match(/(\d{1,2})(?::(\d{2}))?\s*(a\.?m|p\.?m|nn|noon)?/);
+  if(!m)return 9999;
+  let h=+m[1];const s=(m[3]||'')[0];
+  if(s==='p'){if(h<12)h+=12}else if(s==='a'){if(h===12)h=0}else if(!s&&h>=1&&h<=6)h+=12;
+  return h*60+(+m[2]||0);
+}
+/* the date the lab will be USED (never the date the form was saved), as yyyy-mm-dd */
+function dayOf(r){
+  const t=clean((r.form||{}).date_needed);if(!t)return '';
+  const iso=(y,m,d)=>y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+  let m=t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(m)return iso(m[1],m[2],m[3]);
+  m=t.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2}|\d{4})$/);
+  if(m){let d=+m[1],mo=+m[2];if(mo>12){const x=d;d=mo;mo=x}return iso(m[3].length===2?'20'+m[3]:m[3],mo,d)}
+  const x=new Date(/\d{4}/.test(t)?t:t+' '+new Date().getFullYear());
+  return isNaN(x)?t:iso(x.getFullYear(),x.getMonth()+1,x.getDate());
+}
+const isDay=d=>/^\d{4}-\d{2}-\d{2}$/.test(d);
+const dayLabel=d=>isDay(d)?d.split('-').reverse().join('/'):(d||'No date given');
+/* today and coming dates first, then past dates (latest first) */
+function byDay(a,b){
+  const n=new Date(),today=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
+  const rank=d=>!isDay(d)?2:d>=today?0:1;
+  return rank(a)-rank(b)||(rank(a)===1?b.localeCompare(a):a.localeCompare(b));
+}
+const groupNo=r=>clean((r.form||{}).group_no).replace(/^g\s*#?\s*(?=\d)/i,'').replace(/^(group|grp)\.?\s*(no\.?)?\s*#?\s*/i,'').replace(/^#\s*/,'');
+
+function arrange(){
+  const box=document.getElementById('recordsList');if(!box)return;
+  const cards=[...box.querySelectorAll('.record')];if(!cards.length)return;
+  const folders=new Map();
+  cards.forEach(el=>{
+    const h=el.querySelector('h3'),id=h&&h.firstChild?h.firstChild.textContent.trim():'',r=records.find(x=>String(x.id)===id);
+    el.remove();if(!r)return;
+    const name=clean((r.form||{}).subject_teacher),k=keyOf(name);
+    if(!folders.has(k))folders.set(k,{name:folderName(name),list:[]});
+    folders.get(k).list.push({r,el});
+  });
+  const wrap=document.createElement('div');box.appendChild(wrap);
+  const open=openKey&&folders.get(openKey);
+  if(!open){
+    openKey=null;wrap.className='tfGrid';
+    const count=f=>f.list.filter(x=>isNew(x.r)).length;
+    [...folders].sort((a,b)=>(count(b[1])>0)-(count(a[1])>0)||(a[0]==='~none')-(b[0]==='~none')||a[1].name.localeCompare(b[1].name)).forEach(([k,f])=>{
+      const b=document.createElement('button');b.type='button';b.className='tfFolder';
+      b.innerHTML=`<i>📁</i><b>${esc(f.name)}</b><small>${f.list.length} request${f.list.length>1?'s':''}</small>`;
+      const n=count(f);
+      if(n)b.insertAdjacentHTML('beforeend',`<span class="tfNew">🔔 ${n} new order${n>1?'s':''}</span>`);
+      b.onclick=()=>{openKey=k;freshNow.clear();renderRecords()};wrap.appendChild(b);
+    });
+    return;
+  }
+  open.list.forEach(({r})=>{if(isNew(r)){freshNow.add(r.id);seen.ids.push(r.id)}});saveSeen();
+  wrap.innerHTML=`<button type="button" class="tfBack">← All teachers</button><h3>📂 ${esc(open.name)}</h3>`;
+  wrap.querySelector('.tfBack').onclick=()=>{openKey=null;renderRecords()};
+  setSlots(open.list);
+  open.list.sort((a,b)=>byDay(dayOf(a.r),dayOf(b.r))
+    ||a.slot.localeCompare(b.slot)
+    ||groupNo(a.r).localeCompare(groupNo(b.r),undefined,{numeric:true}));
+  let last=null,block=null;
+  open.list.forEach(({r,el,slot,label})=>{
+    const f=r.form||{},d=dayOf(r);
+    if(d+'|'+slot!==last){
+      last=d+'|'+slot;
+      block=document.createElement('section');block.className='tfSlot';
+      block.innerHTML=`<div class="tfLine"><span>📅 Date: <b>${esc(dayLabel(d))}</b></span><span>🕘 Time: <b>${esc(label)}</b></span></div>`;
+      wrap.appendChild(block);
+    }
+    const g=groupNo(r),s=statusOf(r),members=[1,2,3,4,5,6,7,8,9].map(n=>f['group_member_'+n]).filter(Boolean);
+    const row=document.createElement('details');row.className='tfRow';row.open=openRows.has(r.id);
+    row.innerHTML=`<summary><b><mark class="tfGroup">${g?'Group #'+esc(g):'No group number'}</mark> ${freshNow.has(r.id)?'<span class="tfNew">NEW</span>':''}</b><small>${s==='returned'?'✅ Returned':s==='overdue'?'🔴 Overdue':'🔵 Borrowed'} · ${r.total} item(s)</small><small>Leader: ${esc(f.group_leader||'—')}${members.length?' · Members: '+members.map(esc).join(', '):''}</small></summary>`;
+    row.addEventListener('toggle',()=>row.open?openRows.add(r.id):openRows.delete(r.id));
+    row.appendChild(el);block.appendChild(row);
+  });
+}
+const _rrFolders=renderRecords;
+renderRecords=function(){_rrFolders();arrange()};
+})();
+</script>
+<style>
+/* ===== header icons stay on screen while scrolling ===== */
+html,body{overflow-x:clip!important}
+#nfHeader{position:sticky!important;top:0!important;z-index:60!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nfSide{top:calc(var(--hdr,0px) + 16px)!important}
+</style>
+<script>
+(function(){
+  const h=document.getElementById('nfHeader');if(!h)return;
+  function fit(){
+    document.body.style.setProperty('--hdr',h.offsetHeight+'px');
+  }
+  if(window.ResizeObserver)new ResizeObserver(fit).observe(h);
+  addEventListener('resize',fit);fit();
+})();
+</script>
 </body></html>
